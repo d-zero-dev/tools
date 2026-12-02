@@ -40,7 +40,7 @@ import { isHtmlContentType } from './is-html-content-type.js';
 import { keywordCheck } from './keyword-check.js';
 import { measureScrollHeight } from './measure-scroll-height.js';
 import { emptyMeta } from './meta/classify.js';
-import { findDisconnectionFailures } from './network-disconnection.js';
+import { getDisconnectionFailuresForPage } from './get-disconnection-failures-for-page.js';
 import { parseUrl } from './parse-url.js';
 import { toConsoleLogEntry } from './to-console-log-entry.js';
 import { toPageErrorEntry } from './to-page-error-entry.js';
@@ -369,7 +369,8 @@ export default class Scraper extends EventEmitter<ScraperEventTypes> {
 	 * 2. Navigate to URL via `page.goto()` and track redirect chain
 	 * 3. Emit `loadDOMContent` (marker only), then best-effort network idle,
 	 *    then HTML snapshot (title/html) so later anchors/meta share a settled DOM
-	 * 4. Check for network disconnection errors and throw to trigger retry
+	 * 4. Check for same-host (by default) network disconnection errors and
+	 *    throw to trigger retry; override with `networkDisconnectionScope`
 	 * 5. Extract anchors, meta, and optionally images
 	 * 6. Check for keyword exclusion in HTML content
 	 * @param page - Puppeteer page instance
@@ -704,8 +705,13 @@ export default class Scraper extends EventEmitter<ScraperEventTypes> {
 				};
 			}
 
-			// Check for network disconnection errors in failed requests
-			const disconnectionFailures = findDisconnectionFailures(failedRequests);
+			// Check for network disconnection errors in failed requests.
+			// Default same-host: third-party resets must not fail a loaded page body.
+			const disconnectionFailures = getDisconnectionFailuresForPage(
+				failedRequests,
+				url.hostname,
+				options?.networkDisconnectionScope ?? 'same-host',
+			);
 			if (disconnectionFailures.length > 0) {
 				const errorSummary = disconnectionFailures
 					.map((r) => `${r.url} (${r.errorText})`)

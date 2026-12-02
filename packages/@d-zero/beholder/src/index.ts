@@ -26,6 +26,7 @@ export { IMAGE_SCAN_CODE } from './image-scan-code.js';
 export type { ImageScanCode } from './image-scan-code.js';
 export type { ScrapeResult, ResourceEntry, ConsoleLogEntry, PageData } from './types.js';
 export type { ScraperOptions, ChangePhaseEvent, ScraperEventTypes } from './types.js';
+export type { NetworkDisconnectionScope } from './network-disconnection.js';
 export type {
 	Resource,
 	AnchorData,
