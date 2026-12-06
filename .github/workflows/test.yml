@@ -1,21 +1,17 @@
 name: Test
 
+# The Minimum CI (rule 31): the checks every pull request and every Merge Queue entry passes.
+# Required checks: ci-ok and lines-check.
 on:
-  push:
-    branches:
-      - dev
   pull_request:
     branches:
-      - main
       - dev
-  schedule:
-    - cron: '0 17 * * 1-5' # UTC 17:00 = JST 02:00, weekdays
+      - main
+  push:
+    branches:
+      - 'sync/**'
+  merge_group:
   workflow_dispatch:
-    inputs:
-      full_matrix:
-        description: 'Run build-test on the full multi-OS matrix (like nightly)'
-        type: boolean
-        default: false
 
 concurrency:
   group: test-${{ github.workflow }}-${{ github.ref }}
@@ -28,12 +24,14 @@ jobs:
   changes:
     runs-on: ubuntu-latest
     outputs:
-      code: ${{ steps.filter.outputs.code }}
+      code: ${{ steps.result.outputs.code }}
     steps:
-      - name: Checkout code
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A pull request that changes only documents and editor settings skips the build and the tests.
+      # The Merge Queue and the other events always run them: the filter compares with a pull request base.
       - name: Detect docs-only changes
         id: filter
+        if: github.event_name == 'pull_request'
         uses: dorny/paths-filter@fbd0ab8f3e69293af611ebaee6363fc25e6d187d # v4.0.1
         with:
           filters: |
@@ -45,146 +43,68 @@ jobs:
               - '!.claude/**'
               - '!.cursor/**'
               - '!.vscode/**'
-
-  setup-matrix:
-    runs-on: ubuntu-latest
-    outputs:
-      matrix: ${{ steps.set.outputs.matrix }}
-    steps:
-      - name: Compute OS matrix
-        id: set
-        shell: bash
+      - id: result
+        env:
+          EVENT: ${{ github.event_name }}
+          FILTERED: ${{ steps.filter.outputs.code }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.full_matrix }}" = "true" ]; then
-            echo 'matrix={"os":["ubuntu-latest","macOS-latest"]}' >> "$GITHUB_OUTPUT"
+          if [ "$EVENT" = pull_request ]; then
+            echo "code=$FILTERED" >> "$GITHUB_OUTPUT"
           else
-            echo 'matrix={"os":["ubuntu-latest"]}' >> "$GITHUB_OUTPUT"
+            echo "code=true" >> "$GITHUB_OUTPUT"
           fi
 
-  lint:
+  test:
     needs: [changes]
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
-
-      - name: Setup Node.js
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 26
-
-      # Node 26 以降は corepack が同梱されないため、先に明示的にインストールする
-      - name: Enable Corepack and setup Yarn v4
-        run: |
-          npm install -g corepack
-          corepack enable
-          yarn --version
-
-      - name: Cache dependencies
-        id: cache-depends
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          path: '**/node_modules'
-          key: os-ubuntu-latest-node26-${{ hashFiles('yarn.lock') }}
+          node-version-file: package.json
+      - run: npm install --global corepack@0.36.0
+      - run: corepack enable
+      - run: yarn install --immutable
+      # The type-aware lint rules read the dist/*.d.ts of each package, so the lint runs after the build.
+      - run: yarn build
+      - run: yarn lint:check
+      - run: yarn test
 
-      - name: Install dependencies
-        if: steps.cache-depends.outputs.cache-hit != 'true'
-        run: yarn install --immutable
-
-      # Type-aware lint rules (oxlint --type-aware) resolve cross-package types from each
-      # package's built dist/*.d.ts, so the lint job must consume the build output.
-      - name: Build
-        run: yarn build
-
-      - name: Lint
-        run: yarn lint:check
-
-  build-test:
-    needs: [changes, setup-matrix, lint]
-    if: needs.changes.outputs.code == 'true'
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJSON(needs.setup-matrix.outputs.matrix) }}
-    runs-on: ${{ matrix.os }}
+  commit-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
-
-      - name: Setup Node.js
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 26
-
-      # Node 26 以降は corepack が同梱されないため、先に明示的にインストールする
-      - name: Enable Corepack and setup Yarn v4
-        run: |
-          npm install -g corepack
-          corepack enable
-          yarn --version
-
-      - name: Cache dependencies
-        id: cache-depends
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          path: '**/node_modules'
-          key: os-${{ matrix.os }}-node26-${{ hashFiles('yarn.lock') }}
+          node-version-file: package.json
+      - run: npm install --global corepack@0.36.0
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn release-automation commit-check --base ${{ github.base_ref }}
 
-      - name: Install dependencies
-        if: steps.cache-depends.outputs.cache-hit != 'true'
-        run: yarn install --immutable
+  lines-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+      - run: npm install --global corepack@0.36.0
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn release-automation lines-check
 
-      - name: Build
-        run: yarn build
-
-      - name: Test
-        run: yarn test
-
-  ci-required:
-    needs: [changes, lint, build-test]
+  ci-ok:
     if: always()
+    needs: [changes, test, commit-check]
     runs-on: ubuntu-latest
     steps:
-      - name: Aggregate job results
-        shell: bash
-        env:
-          NEEDS: ${{ toJSON(needs) }}
-        run: |
-          echo "$NEEDS"
-          failed=$(echo "$NEEDS" | jq -r 'to_entries[] | select(.value.result == "failure" or .value.result == "cancelled") | .key')
-          if [ -n "$failed" ]; then
-            echo "Failed jobs: $failed"
-            exit 1
-          fi
-
-  nightly-report:
-    needs: [build-test]
-    if: failure() && github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      issues: write
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
-
-      - name: Ensure ci-failure label
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh label create ci-failure --color d73a4a --description "Nightly CI failure" --force
-
-      - name: Open or update failure issue
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MARKER: '[nightly-ci-failure]'
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        shell: bash
-        run: |
-          existing=$(gh issue list --search "in:title $MARKER" --state open --json number --jq '.[0].number' || echo "")
-          title="$MARKER Nightly CI failure ($(date -u +%Y-%m-%d))"
-          body="Nightly build-test failed. See: $RUN_URL"
-          if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body "$body"
-          else
-            gh issue create --title "$title" --body "$body" --label "ci-failure"
-          fi
+      - run: test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = false
