@@ -1,20 +1,21 @@
 ---
 name: npm-publish
-description: npm パッケージのリリース（dev→main マージ、バージョニング、tag push、publish workflow 監視、publish 結果検証、dev への同期）
-when_to_use: ユーザーが「リリースして」「publish して」「バージョン上げて」「/npm-publish」と指示した場合
+description: リリース（Release PR の確認とマージ、公開の監視と検証、失敗時の復旧）
+when_to_use: ユーザーが「リリースして」「publish して」「Release PR を見て」「/npm-publish」と指示した場合
 disable-model-invocation: true
 ---
 
-# 前提
+# 仕組み
 
-- リリースは`main`ブランチから行う。`dev`の変更を`main`にマージしてから実行する
-- タグ push（`v-release`）で publish workflow が発火し、npm へ自動 publish される（OIDC Trusted Publishing）
-- **publish は取り消せない**。各ステップでユーザーの確認を取る
-- **`yarn release` / `git push --tags` / `git push origin dev`はユーザーが実行する**。エージェントは実行せず`!`プレフィックス付きのコマンドを提示し、完了報告を待つ
+- 利用者に影響する変更が3日たつと、`Release PR`ワークフローが Release PR を作る。手動起動なら待たずに作れる
+- Release PR をマージすると`Publish`ワークフローが公開し、npm の版と dist-tag を確かめ、`main`を`dev`に反映する
+- このリポジトリのレビュー方式は共同開発。必要な Approve は、公開ブランチ`main`への Release PR が2件。Approve と Full CI の後に自動でマージされる
+- 系列：`dev`（現行、`main`から公開）の1本
+- 公開パッケージは下の表の28個。**independent モード**なので、バージョンはパッケージごとに上がる。安定版のリリースでは、前回のリリースから変更のあったパッケージだけが新しい版で公開され、変更のなかったパッケージは前の版のままになる（正しい挙動で、公開の確認で新しい版が見つからなくても異常ではない）。公開後の確認は、Release PR の差分で版が変わったパッケージを対象にする
+- **公開は取り消せない**。マージ・手動起動・再実行の前に、対象と内容を示してユーザーの確認を取る
+- タグの作成、`npm publish`、`main`や`dev`への直接の push はしない。すべてワークフローが行う（`v-release`タグは使わない。タグの push は何も起動しない）
 
 # 対象パッケージ
-
-このリポジトリが publish するパッケージ（independent モードのためバージョンは個別に上がる）:
 
 | ディレクトリ                                 | npm パッケージ名                    |
 | -------------------------------------------- | ----------------------------------- |
@@ -47,201 +48,81 @@ disable-model-invocation: true
 | `packages/@d-zero/roar`                      | `@d-zero/roar`                      |
 | `packages/@d-zero/shared`                    | `@d-zero/shared`                    |
 
-# 手順
-
-## 1. ワーキングツリーの状態確認
-
-`git status`で未コミットの変更・未追跡ファイルがないか確認する。
-
-- クリーンなら次へ
-- 変更があればユーザーに報告し、`git stash`/コミット/中断のいずれかを尋ねる。指示に従ってから次へ
-
-汚れたまま先に進むとマージ・バージョニングが意図しない差分を巻き込むため、ここは省略しない。
-
-## 2. main と dev の最新化
+# 1. 状況の確認
 
 ```bash
-git fetch origin
-git checkout main
-git pull origin main
-git checkout dev
-git pull origin dev
-git checkout main
+gh pr list --repo d-zero-dev/tools --label release --state open
+gh run list --repo d-zero-dev/tools --workflow release-pr.yml --limit 3
+gh issue list --repo d-zero-dev/tools --label release-blocker --state open
 ```
 
-両ブランチをローカルで最新にしてから`main`に戻る。`dev`をローカルで最新にしておくのは、手順 11 の`main` → `dev`同期でそのまま使うため。
+- Release PR がなければ、直近の`Release PR`実行のジョブサマリーで判断（`reason`）を確かめ、ユーザーに伝える
+- `release-blocker` Issue があれば、新しい Release PR は作られない。Nightly の失敗を直して再実行するのが先
 
-いずれかの`pull`がコンフリクトやリジェクトで失敗したらユーザーに報告して指示を仰ぐ。
+# 2. Release PR を作る（待たずに出す場合）
 
-## 3. 未マージ PR の確認
-
-リリースに含めるべき PR が残っていないか確認し、あればユーザーに提示して続行可否を尋ねる。
+ユーザーに昇格の有無を確認してから、手動起動する：
 
 ```bash
-gh pr list --base dev --state open
+gh workflow run release-pr.yml --repo d-zero-dev/tools -f line=dev -f promote=none
 ```
 
-## 4. dev → main マージ
+- 昇格（alpha→beta、beta→rc、rc→正式版）は`promote`に`beta`・`rc`・`stable`を指定する。ユーザーが明示したときだけ
+- プレリリースのリリースは、RA が`--force-publish`で実行するので、全パッケージが新しい版で公開される
 
-`dev`が`main`より進んでいる場合、差分コミットをユーザーに提示してからマージする。
+# 3. Release PR の確認
 
 ```bash
-git log --oneline main..dev
-git merge dev --no-edit
+gh pr view <number> --repo d-zero-dev/tools
+gh pr diff <number> --repo d-zero-dev/tools
+gh pr checks <number> --repo d-zero-dev/tools
 ```
 
-コンフリクトが発生したらユーザーに報告して指示を仰ぐ。
+ユーザーに示すもの：パッケージごとのバージョン、変更履歴、利用者に影響する変更の一覧、`full-ci-ok`と`release-pr-verified`の結果。
 
-## 5. lockfile の同期確認
+- Release PR には push しない
+- 利用者に届く変更（`feat`・`fix`、公開パッケージの`dependencies`の変更）が変われば、未承認の Release PR は自動で作り直される。CI の設定や lint の設定など、利用者に届かない変更だけでは作り直されない（判断は`up-to-date`）。作り直したいときは、その Release PR を閉じて、手動起動する
+- 承認済み（1件でも Approve がある）Release PR は凍結されている。後続の変更は次の Release PR に入る
+- **メジャーの昇格を確認する**：Release PR の差分で、`1.0.0`以降のパッケージの major が上がっていないかを見る。破壊的変更マーカー（`!`、`BREAKING CHANGE:`）を付けたコミットが、そのパッケージのメジャーを上げる（`0.x`ではマイナーに丸められる。段階ごとの効果と、付けてよい条件は`git`スキルの「破壊的変更と振る舞いの変更」）。承認していないメジャーがあれば、Approve せず、ユーザーに伝えて判断を仰ぐ
+- **振る舞いの変更を集める**：前回のリリース以降の`Behavior change`の段落を、リリース内容の一部としてユーザーに示す
 
 ```bash
-yarn install
-git diff yarn.lock
+git log <last-tag>..origin/dev --grep='^Behavior change'
 ```
 
-差分が出たらユーザーに報告し、コミットしてから次へ。CI の`yarn install --immutable`が失敗するのを防ぐため必須。
+# 4. マージ
 
-## 6. 事前チェック
+人間が2件 Approve すれば、Full CI の後に自動でマージされる。1人目の Approve で凍結される。エージェントは Approve もマージもしない。
+
+# 5. 公開の監視と検証
 
 ```bash
-yarn build
-yarn lint
-yarn test
+gh run list --repo d-zero-dev/tools --workflow publish.yml --limit 1
+gh run watch <run-id> --repo d-zero-dev/tools
 ```
 
-すべてパスすること（型情報ルールが`dist/*.d.ts`を読むため build が先）。`yarn release`は内部の`prerelease`スクリプト（`yarn build; yarn test`）で build/test を再度走らせるが、`lerna version`の途中で失敗するより事前に落としたほうが安全なので省略しない。失敗があれば修正してから次へ。`main`の CI が green かも併せて確認する。
+完了後、版が変わった各パッケージの版と dist-tag を確かめる：
 
 ```bash
-gh run list --branch main --limit 5
-```
-
-## 7. リリース内容の提示
-
-現在のバージョンと前回タグからの差分をユーザーに提示する。
-
-```bash
-git describe --tags --abbrev=0
-git log --oneline $(git describe --tags --abbrev=0)..HEAD
-```
-
-independent モードではパッケージごとにバージョンが異なるため、各パッケージの現行バージョン（`packages/@d-zero/*/package.json`の`version`）も提示する。`yarn release`は conventional commits からバージョンを自動決定するため、**リリース種別（graduate / alpha / beta / rc）をユーザーに確認する必要はない**。差分は「何が入るか」の確認材料として提示するだけでよい。
-
-あわせて、前回タグ以降に破壊的変更マーカーが無いかを確認する。independent モードなので、マーカー付きコミットが触ったパッケージだけが影響を受ける。`0.x`のパッケージではマイナーに丸められるだけだが、`1.0.0`以降のパッケージではそのパッケージのメジャーが上がる（段階ごとの効果と、付けてよい条件は`git`スキルの「破壊的変更と振る舞いの変更」）。
-
-```bash
-git log <last-tag>..HEAD --format=%s | grep -E '^[a-z]+(\([^)]*\))?!:'
-git log <last-tag>..HEAD --format=%B | grep -iE '^(\* +)?BREAKING[ -]CHANGE:'
-```
-
-ヒットがあれば、どのパッケージを触ったコミットかとそのパッケージの現行バージョンを添えて提示する。ユーザーがそのパッケージのメジャーを承認していた変更ならそのまま進む。承認の無いマーカー（誤って付いたもの）でそれでもリリースするなら、バンプを明示して回避できる: `yarn release minor`（または`patch`）。`lerna version`は`--conventional-commits`の推奨より位置引数のバンプを優先し、CHANGELOG は生成する。ただし independent モードでは位置引数が**変更のあった全パッケージ**に同じバンプを適用するので、他のパッケージまで minor になることを伝える。その CHANGELOG にはコミットの注記から「BREAKING CHANGES」節が入るので、マイナーリリースが破壊的変更を告知する形になる。選択肢を提示するときにそう言う。
-
-振る舞いの変更の段落も集めて、リリース内容の一部として提示する。
-
-```bash
-git log <last-tag>..HEAD --grep='^Behavior change'
-```
-
-## 8. バージョニングと tag push（ユーザー実行）
-
-`lerna version`は選択・確認のプロンプトを出すインタラクティブコマンドで、Claude Code の`!`経由では対話できない（プロンプトが表示されても入力できず止まる）。ユーザーに次の手順を依頼する:
-
-1. Claude Code のセッションを終了する（`exit`）
-2. ターミナルで直接`yarn release`を実行し、プロンプトに対話的に回答する
-3. 完了したら`claude --continue`で会話に戻る
-
-```
-yarn release          # graduate（正式リリース。通常はこれだけで十分）
-```
-
-alpha/beta/rc のプレリリースが必要な場合は、ユーザーが会話の中で明示的に指示したときだけ、上記と同じ exit → 実行 → `--continue`の手順で該当コマンドを案内する。
-
-```
-yarn release:alpha    # alpha プレリリース
-yarn release:beta     # beta プレリリース
-yarn release:rc       # RC プレリリース
-```
-
-ユーザーから完了報告を受けたら、続けてタグを push する。
-
-```
-! git push --tags
-```
-
-`release:trigger`スクリプトが`git push origin main --follow-tags`と`v-release`タグの強制更新まで済ませているため、`git push --tags`は通常 "Everything up-to-date" になる。取りこぼしがないことの確認として実行しておく。
-
-ユーザーから完了報告を受けたら、実際にタグが push されたことを確認してから次へ進む。
-
-```bash
-git ls-remote --tags origin
-```
-
-## 9. publish workflow の監視
-
-`v-release`タグ push で`publish.yml`が発火する。バックグラウンド実行で完了を待つ。
-
-```bash
-gh run watch --exit-status
-```
-
-失敗したらログ URL をユーザーに提示し、「12. 失敗時の対処」へ。
-
-## 10. dist-tag の判定ロジック（参考）
-
-`publish.yml`は`packages/@d-zero/shared/package.json`の`version`を読み、以下で dist-tag を決める:
-
-- `-alpha`を含む → `alpha`
-- `-beta`を含む → `beta`
-- `-rc`を含む → `rc`
-- それ以外で`-`を含む → `next`
-- 上記以外 → `latest`
-
-手順 12 の検証で、実際に付いた dist-tag がこのロジック通りかを確認する材料にする。
-
-## 11. publish 結果の検証
-
-workflow が success でも publish が意図通りとは限らない。**「対象パッケージ」の全 28 パッケージについて**実際の npm 上の状態を確認する。
-
-```bash
-npm view <package> version
 npm view <package> dist-tags
+npm view <package>@<version> dist.attestations.provenance.predicateType
+gh api repos/d-zero-dev/tools/tags --jq '.[0:10][].name'
 ```
 
-確認項目:
+- 現行系列では`latest`が動き、プレリリースでは`alpha`などのタグが動く
+- 公開の証明（provenance）は`https://slsa.dev/provenance/v1`
+- タグは Publish App が作る。Release PR のマージコミットに、版が変わったパッケージのタグが付いたことを、直近のタグの一覧で確かめる
+- `dev`に反映されたことも確かめる（`gh api repos/d-zero-dev/tools/compare/dev...main --jq .ahead_by`が`0`）
 
-- バージョンが手順 8 で上げた値と一致しているか
-- dist-tag が手順 10 のロジック通りか（正式リリースは`latest`、プレリリースは`alpha`/`beta`/`rc`/`next`）
-- provenance が付与されているか（npm の該当バージョンページ、または`npm view <package> --json`の`dist.attestations`）
+# 6. 失敗したとき
 
-independent モードでは**一部のパッケージだけ publish される（部分 publish）**ことがある。28 パッケージ全てを個別に確認し、漏れがあればユーザーに報告する。
+| 段階 | 対処 |
+| --- | --- |
+| 検証（`was not generated by the Release App`等） | 公開されていない。Release PR を作り直す |
+| 未公開のパッケージ（`was never published`） | ユーザーにプレースホルダー版の手動公開と Trusted Publisher の設定を依頼し、`Publish`を再実行する |
+| 公開（3回の再試行後も失敗） | 原因（npm の障害、認証、E422 等）を調べてユーザーに示す。直ったら`gh run rerun <run-id> --failed`。公開済みのパッケージは飛ばされる |
+| `dev`への反映（競合・`ci-ok`の失敗） | 原因を直して`Publish`を再実行する。`dev`へ手で push しない |
 
-**ここが success の判定点**。npm 上の状態を確認するまでリリース完了と判断してはいけない。
+independent モードの部分公開（一部のパッケージだけが公開された）は、公開済みのパッケージを巻き戻せない。`Publish`を再実行すると、未公開のパッケージだけが公開される。
 
-## 12. main → dev の同期
-
-publish の成功を確認した後、バージョン更新コミットを`dev`に取り込む。
-
-```bash
-git checkout dev
-git merge main --no-edit
-```
-
-コンフリクトが発生したらユーザーに報告して指示を仰ぐ。マージできたら push をユーザーに依頼する。
-
-```
-! git push origin dev
-```
-
-`dev`はブランチ保護がかかっており、`maintain`ロールでは直接 push できない場合がある。push が拒否されたら、`dev`への取り込みを PR 経由に切り替える（`git checkout -b chore/sync-main`してから`.claude/skills/pr/SKILL.md`の手順へ）。
-
-## 13. 失敗時の対処
-
-- **sigstore の transient 409**: workflow 側に retry ステップがあるため、まず retry の結果を確認する。それでも失敗する場合は`gh run rerun`で再実行
-- **部分 publish**: 成功したパッケージは publish 済みで巻き戻せない。未 publish のパッケージのみを対象に、`v-release`タグを打ち直して workflow を再発火させる（`lerna publish from-package`は未 publish のバージョンのみを対象にするため、成功済みパッケージは二重 publish されない）
-- **誤ったバージョンを publish した**: unpublish は原則不可。`npm deprecate <package>@<version> "<理由>"`で非推奨化し、修正版を新バージョンとして publish する。この判断は必ずユーザーに確認を取る
-- **publish が失敗したまま中断する場合**: 手順 12 の`dev`同期は行わない。`main`にバージョン更新コミットだけが残るため、次回リリース時にそこから再開する
-
-# 注意
-
-- **`v-release`タグの作成・削除は CODEOWNERS のみ**（GitHub Rulesets で保護）。権限がない場合は手順 8 で失敗するため、実行者がタグ権限者か事前に確認する
-- **publish は取り消せない**。手順 5・6 の事前チェックを省略しない
-- **`.yarnrc.yml`の`npmMinimalAgeGate: 7d`を一時的に外していないか確認する**。サプライチェーン対策の設定を戻し忘れたまま publish すると保護が効かない状態でリリースすることになる
+恒久的に公開できないバージョンは、ユーザーの明示の指示があれば欠番にできる。その場合も、次のバージョンは Release PR で出す。

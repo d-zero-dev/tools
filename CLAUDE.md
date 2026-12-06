@@ -25,7 +25,7 @@ D-ZERO 株式会社の Web 開発・テスト・自動化ツール群（`@d-zero
 - `yarn lint` — oxlint（型情報あり）/oxfmt/textlint を直列実行（書き換えあり）。**型情報ルールが各パッケージの`dist/*.d.ts`を読むため、先に`yarn build`を済ませること**。スペルチェックは無い。実行順は oxlint → textlint:fix → oxfmt → textlint:check で固定する（textlint の自動修正が Markdown の表の列幅を崩すため、oxfmt をその後ろに置かないと`yarn lint:check`が通らない）。worktree では、先に`NX_WORKSPACE_ROOT_PATH`つきで`yarn build`しないと lint が読む`dist/`が古い・無いまま走る
 - **`oxlint-disable`は理由つきで**: 抑制するときは同じ行に`-- <Why>`を書き、ルールを無効にする前にユーザーに聞く
 - `yarn lint:check` — `yarn lint`と同じ検査を書き換えずに行う（CI が使う）。pre-commit（lint-staged）の oxlint は型情報なしなので、型情報ルールは`yarn lint`/CI で初めて報告される
-- `yarn release`/`yarn release:alpha`等 — リリース用。**ユーザーのみ実行可**（エージェントは実行しない）。手順は`.claude/skills/npm-publish/SKILL.md`に従う
+- リリースは Release PR のマージで行う。`yarn release`等のコマンドは無い。手順は`.claude/skills/npm-publish/SKILL.md`に従う
 - **git worktree からのビルドは`NX_WORKSPACE_ROOT_PATH`必須**: リポジトリ内部にネストした worktree（`.claude/worktrees/*`等）から素の`yarn build`を実行すると、Nx がルートをメインチェックアウトに誤解決し、成功表示のまま成果物がメイン側に書かれる（worktree の`dist/`は生成されない）。`NX_WORKSPACE_ROOT_PATH=<worktree絶対パス> yarn build`でルートを明示すること
 
 ### コマンド制約
@@ -52,8 +52,8 @@ D-ZERO 株式会社の Web 開発・テスト・自動化ツール群（`@d-zero
 
 ## independent モードの注意
 
-- 各パッケージは個別のバージョンを持つ。`lerna version`は変更のあったパッケージのみ昇格させる
-- リリース時は`v-release`タグの強制更新を伴い、タグ push で Actions のリリース（[publish.yml](.github/workflows/publish.yml)）が開始される
+- 各パッケージは個別のバージョンを持つ。Release PR は、変更のあったパッケージのみ昇格させる
+- 公開は、Release PR のマージが起点で、[publish.yml](.github/workflows/publish.yml)が公開する（OIDC Trusted Publishing）。タグの push は何も起動しない
 - 単一パッケージの破壊的変更でもリポジトリ全体の major bump にはならない
 
 ## 依存関係の追加
@@ -117,6 +117,6 @@ D-ZERO 株式会社の Web 開発・テスト・自動化ツール群（`@d-zero
 | merged          | `.claude/skills/merged/SKILL.md`          | マージ後の手順（外部作者への完了コメント、issue への報告）                       |
 | create-issue    | `.claude/skills/create-issue/SKILL.md`    | 原因まで調べて Issue を起票する（持ち越しの引き継ぎ先）                          |
 | grill-me        | `.claude/skills/grill-me/SKILL.md`        | 計画・設計の合意形成（実装前の徹底質問）                                         |
-| npm publish     | `.claude/skills/npm-publish/SKILL.md`     | リリース（dev→main、バージョニング、tag push、publish 検証、dev 同期）           |
+| npm publish     | `.claude/skills/npm-publish/SKILL.md`     | リリース（Release PR の確認とマージ、公開の監視と検証、失敗時の復旧）            |
 
 コミットは必ず`.claude/skills/git/SKILL.md`、PR 作成は`.claude/skills/pr/SKILL.md`、リリースは`.claude/skills/npm-publish/SKILL.md`の手順に従うこと。
