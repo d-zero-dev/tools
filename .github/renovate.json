@@ -1,30 +1,46 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"configMigration": true,
-	"platformAutomerge": false,
 	"extends": [
 		"config:recommended",
 		"docker:pinDigests",
-		"helpers:pinGitHubActionDigests",
+		"helpers:pinGitHubActionDigestsToSemver",
 		":pinDevDependencies",
 		":semanticCommitTypeAll(chore)"
 	],
+	"baseBranchPatterns": ["dev"],
 	"timezone": "Asia/Tokyo",
-	"schedule": ["* 22-23,0-4 * * 1-5"],
 	"rangeStrategy": "pin",
-	"minimumReleaseAge": "7 days",
+	"minimumReleaseAge": "3 days",
 	"internalChecksFilter": "strict",
+	"prConcurrentLimit": 0,
+	"prHourlyLimit": 0,
+	"platformAutomerge": true,
 	"osvVulnerabilityAlerts": true,
 	"vulnerabilityAlerts": {
-		"minimumReleaseAge": null
+		"enabled": true,
+		"minimumReleaseAge": null,
+		"labels": ["security"]
 	},
-	"autoApprove": true,
 	"labels": ["Dependencies", "Renovate"],
 	"lockFileMaintenance": {
 		"enabled": true,
 		"automerge": true,
-		"schedule": ["* 0-5 * * 1"]
+		"schedule": ["* 0-4 * * *"]
 	},
+	"customManagers": [
+		{
+			"description": "Node 25 and later do not ship Corepack, so the workflows install it from npm at a pinned version. Reading that version as an update of the npm package lets Renovate raise the pin like any other dependency",
+			"customType": "regex",
+			"managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.yml$/"],
+			"matchStrings": [
+				"npm install (?:-g|--global) corepack@(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+			],
+			"depNameTemplate": "corepack",
+			"datasourceTemplate": "npm",
+			"versioningTemplate": "npm"
+		}
+	],
 	"packageRules": [
 		{
 			"matchDepTypes": ["optionalDependencies"],
@@ -39,12 +55,43 @@
 			"addLabels": ["Dependencies: Production"]
 		},
 		{
-			"description": "Automerge non-major updates",
-			"matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+			"description": "Rule 1: every update automerges once the required CI passes, 0.x, majors and replacements included",
+			"matchUpdateTypes": ["major", "minor", "patch", "pin", "digest", "replacement"],
 			"automerge": true
 		},
 		{
-			"description": "Keep yarn resolutions on auto range strategy",
+			"description": "Rule 11: pinGitHubActionDigestsToSemver raises each release as a version update; the digest update of the same commit carries no release date and never passes minimumReleaseAge",
+			"matchManagers": ["github-actions"],
+			"matchUpdateTypes": ["digest"],
+			"enabled": false
+		},
+		{
+			"description": "Rule 4: lock file maintenance has no release dates to wait on (the package manager's age gate holds new versions back) and is never held back by other PRs",
+			"matchUpdateTypes": ["lockFileMaintenance"],
+			"minimumReleaseAge": null,
+			"prConcurrentLimit": 0,
+			"prHourlyLimit": 0
+		},
+		{
+			"description": "Rule 7: published packages raise the lower bound of their dependency ranges",
+			"matchFileNames": ["packages/**/package.json"],
+			"matchDepTypes": ["dependencies"],
+			"rangeStrategy": "bump",
+			"semanticCommitType": "fix",
+			"semanticCommitScope": "deps"
+		},
+		{
+			"description": "Rule 8: a peer range keeps its lower bound",
+			"matchDepTypes": ["peerDependencies"],
+			"rangeStrategy": "widen"
+		},
+		{
+			"description": "engines states the Node.js versions a published package supports; it is raised by hand, not by Renovate (the same as a peer range, rule 8)",
+			"matchDepTypes": ["engines"],
+			"enabled": false
+		},
+		{
+			"description": "resolutions keep their ranges",
 			"matchDepTypes": ["resolutions"],
 			"rangeStrategy": "auto"
 		},
@@ -134,6 +181,49 @@
 		{
 			"groupName": "dayjs",
 			"matchPackageNames": ["dayjs"]
+		},
+		{
+			"description": "Rule 57: the release automation changes how this repository publishes; a person reviews every update",
+			"matchPackageNames": ["@d-zero/release-automation"],
+			"automerge": false,
+			"addLabels": ["manual-review"]
+		},
+		{
+			"description": "Rule 57: the tests do not run the browser code (print, anatomist, archaeologist, puppeteer-dealer, a11y-check-axe-scenario), so a green CI does not show that a major update works",
+			"matchPackageNames": [
+				"puppeteer",
+				"puppeteer-extra",
+				"puppeteer-extra-plugin-stealth",
+				"@axe-core/puppeteer"
+			],
+			"matchUpdateTypes": ["major"],
+			"automerge": false,
+			"addLabels": ["manual-review"]
+		},
+		{
+			"description": "Rule 57: the tests do not run the calls to Google, Notion and Backlog (google-auth, google-sheets, notion, backlog-projects; some specs replace googleapis with a mock)",
+			"matchPackageNames": [
+				"googleapis",
+				"google-auth-library",
+				"@notionhq/client",
+				"backlog-js"
+			],
+			"matchUpdateTypes": ["major"],
+			"automerge": false,
+			"addLabels": ["manual-review"]
+		},
+		{
+			"description": "Rule 57: the tests do not run the image comparison and combination of archaeologist, the SFTP connection of remote-inspector and the download of filematch",
+			"matchPackageNames": [
+				"jimp",
+				"pixelmatch",
+				"pngjs",
+				"ssh2-sftp-client",
+				"follow-redirects"
+			],
+			"matchUpdateTypes": ["major"],
+			"automerge": false,
+			"addLabels": ["manual-review"]
 		}
 	]
 }
