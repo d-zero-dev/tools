@@ -10589,10 +10589,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici@npm:7.30.3":
-  version: 7.30.3
-  resolution: "undici@npm:7.30.3"
-  checksum: 10c0/8cb719e376026f3e812f8cf8f07a11aecb5dca2e89ce48953ce702851c97aab05a0301044101fc5aa4d22f56e6551e592e5876a961c70db0e15f0dcd4524e469
+"undici@npm:7.30.4":
+  version: 7.30.4
+  resolution: "undici@npm:7.30.4"
+  checksum: 10c0/a9237ae6e8434d34032fcf1b5a1c054e97b7ef05e4fb6d90002c0cfeaa224e3c3d7610956d467c7ea3748b9d3592754f7779bd601e2ec1de81404a70648327a0
   languageName: node
   linkType: hard
 
