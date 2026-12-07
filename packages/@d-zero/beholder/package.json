@@ -28,7 +28,7 @@
 		"@d-zero/shared": "0.23.2",
 		"debug": "4.4.3",
 		"puppeteer": "25.19.0",
-		"simple-wappalyzer": "1.1.111"
+		"simple-wappalyzer": "2.0.4"
 	},
 	"devDependencies": {
 		"@types/debug": "4.1.13",
