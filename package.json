@@ -40,7 +40,7 @@
 		"@d-zero/oxlint-config": "6.0.0-alpha.3",
 		"@d-zero/release-automation": "0.1.4",
 		"@d-zero/textlint-config": "6.0.0-alpha.4",
-		"@d-zero/tsconfig": "2.0.0",
+		"@d-zero/tsconfig": "2.0.1",
 		"husky": "9.1.7",
 		"lerna": "10.1.1",
 		"npm-run-all2": "9.1.0",
