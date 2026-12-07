@@ -32,8 +32,8 @@
 	},
 	"devDependencies": {
 		"@types/debug": "4.1.13",
-		"@types/jsdom": "28.0.3",
-		"jsdom": "29.1.1"
+		"@types/jsdom": "30.0.0",
+		"jsdom": "31.0.1"
 	},
 	"repository": {
 		"type": "git",
