@@ -609,7 +609,7 @@ __metadata:
     jimp: "npm:1.6.1"
     kuromojin: "npm:3.0.1"
     minimist: "npm:1.2.8"
-    parse-diff: "npm:0.12.0"
+    parse-diff: "npm:0.14.0"
     pixelmatch: "npm:7.2.0"
     pngjs: "npm:7.0.0"
     puppeteer: "npm:25.15.0"
@@ -9031,10 +9031,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"parse-diff@npm:0.12.0":
-  version: 0.12.0
-  resolution: "parse-diff@npm:0.12.0"
-  checksum: 10c0/2b5ac974691411c424e7f069600501296b92f335c0a95eb8f230f3c1228f8f8a00c94761ebfa6537c53c9a61d86694a94a9f8b49990bd06c26bf5e7d0e048d53
+"parse-diff@npm:0.14.0":
+  version: 0.14.0
+  resolution: "parse-diff@npm:0.14.0"
+  checksum: 10c0/53cf413812d5da348527d14f4c6941b27f269c550b0c3e052e36a4e30155736f98a98acc0cd97364d92f0fe5a2adb4bb614e52eadabe1ed347971fce24fa3ba1
   languageName: node
   linkType: hard
 
