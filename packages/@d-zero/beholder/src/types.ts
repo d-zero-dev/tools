@@ -58,6 +58,7 @@ export type {
 
 import type { ImageScanCode } from './image-scan-code.js';
 import type { Meta } from './meta/types.js';
+import type { NetworkDisconnectionScope } from './network-disconnection.js';
 import type { CDNType } from '@d-zero/shared/detect-cdn';
 import type { CompressType } from '@d-zero/shared/detect-compress';
 import type { ExURL } from '@d-zero/shared/parse-url';
@@ -689,4 +690,26 @@ export type ScraperOptions = {
 	 * (highest priority). When omitted or `null`, only the built-in selectors are used.
 	 */
 	mainContentSelector?: string | null;
+	/**
+	 * Which failed sub-resource requests count as a page-level network
+	 * disconnection that triggers retry.
+	 *
+	 * WHY default `'same-host'`: third-party hosts (tag managers, embeds, font
+	 * CDNs) can fail with Chromium disconnection codes on restricted networks
+	 * while the page body itself loaded. Treating those as page failure drops
+	 * reachable anchors/HTML. Use `'all'` to restore the historical strictness
+	 * that retries on any sub-resource disconnection error.
+	 *
+	 * Matching is exact hostname equality (not eTLD+1 / subdomain / origin).
+	 * Defaults to `'same-host'` when omitted. `failedRequests` on the result
+	 * still lists every failure regardless of this setting.
+	 * @example
+	 * ```ts
+	 * // Historical strictness: retry when any sub-resource disconnects
+	 * await scraper.scrapeStart(page, url, {
+	 *   networkDisconnectionScope: 'all',
+	 * });
+	 * ```
+	 */
+	networkDisconnectionScope?: NetworkDisconnectionScope;
 };

@@ -1,0 +1,5 @@
+{
+	"lines": [{ "branch": "dev", "role": "current" }],
+	"supportMonths": 12,
+	"securityBatchMinutes": 60
+}
