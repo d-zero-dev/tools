@@ -30,7 +30,7 @@
 	},
 	"dependencies": {
 		"@d-zero/readtext": "1.2.2",
-		"follow-redirects": "1.16.2",
+		"follow-redirects": "1.16.3",
 		"minimist": "1.2.8"
 	},
 	"devDependencies": {
