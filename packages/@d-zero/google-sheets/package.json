@@ -30,7 +30,7 @@
 		"@d-zero/google-auth": "0.7.7",
 		"@d-zero/shared": "0.23.2",
 		"debug": "4.4.3",
-		"gaxios": "7.1.5",
+		"gaxios": "7.3.1",
 		"googleapis": "173.0.0"
 	},
 	"devDependencies": {
