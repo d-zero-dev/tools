@@ -35,7 +35,7 @@
 	},
 	"devDependencies": {
 		"@types/follow-redirects": "1.14.4",
-		"@types/node": "26.0.1"
+		"@types/node": "26.6.11"
 	},
 	"repository": {
 		"type": "git",
