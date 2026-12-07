@@ -21,6 +21,7 @@
 	"ignorePatterns": [
 		".claude/settings.local.json",
 		".claude/worktrees/**",
+		"**/CHANGELOG.md",
 		"**/dist/**",
 		"yarn.lock",
 		"packages/@d-zero/anatomist/src/__fixtures__/**"
