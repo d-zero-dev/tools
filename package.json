@@ -50,9 +50,9 @@
 		"typescript": "6.0.3",
 		"vitest": "4.1.12"
 	},
-	"packageManager": "yarn@4.17.0",
+	"packageManager": "yarn@4.19.0",
 	"volta": {
 		"node": "26.7.0",
-		"yarn": "4.17.0"
+		"yarn": "4.19.0"
 	}
 }
