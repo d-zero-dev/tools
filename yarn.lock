@@ -690,7 +690,7 @@ __metadata:
     ansi-colors: "npm:4.1.3"
     debug: "npm:4.4.3"
     dotenv: "npm:17.4.2"
-    google-auth-library: "npm:10.9.0"
+    google-auth-library: "npm:10.9.1"
     googleapis: "npm:173.0.0"
   languageName: unknown
   linkType: soft
@@ -703,7 +703,7 @@ __metadata:
     "@d-zero/shared": "npm:0.23.2"
     debug: "npm:4.4.3"
     dotenv: "npm:17.4.2"
-    gaxios: "npm:7.1.5"
+    gaxios: "npm:7.3.1"
     googleapis: "npm:173.0.0"
   languageName: unknown
   linkType: soft
@@ -5743,7 +5743,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"gaxios@npm:7.1.5, gaxios@npm:^7.0.0, gaxios@npm:^7.0.0-rc.4, gaxios@npm:^7.1.4":
+"gaxios@npm:7.3.1":
+  version: 7.3.1
+  resolution: "gaxios@npm:7.3.1"
+  dependencies:
+    extend: "npm:^3.0.2"
+    https-proxy-agent: "npm:^7.0.1"
+    node-fetch: "npm:^3.3.2"
+  checksum: 10c0/64719a771c5ffa631b33d18b144253596f69d98fa3123c3864f7b66947bb1406fb98a4690bd7e11c651d2ee3f57b60b23814cc4a7dbd62d043eab9fa3df60f96
+  languageName: node
+  linkType: hard
+
+"gaxios@npm:^7.0.0, gaxios@npm:^7.0.0-rc.4, gaxios@npm:^7.1.4":
   version: 7.1.5
   resolution: "gaxios@npm:7.1.5"
   dependencies:
@@ -5925,9 +5936,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"google-auth-library@npm:10.9.0":
-  version: 10.9.0
-  resolution: "google-auth-library@npm:10.9.0"
+"google-auth-library@npm:10.9.1":
+  version: 10.9.1
+  resolution: "google-auth-library@npm:10.9.1"
   dependencies:
     base64-js: "npm:^1.3.0"
     ecdsa-sig-formatter: "npm:^1.0.11"
@@ -5935,7 +5946,7 @@ __metadata:
     gcp-metadata: "npm:8.1.2"
     google-logging-utils: "npm:1.1.3"
     jws: "npm:^4.0.0"
-  checksum: 10c0/d731d0bff429c63e995a954f4a08ccbcdb159bff322c529c467e89a98de215fff6630ddf94c9a29a1737ab8d820ff5943b7131c51faabae04497f146d62636dc
+  checksum: 10c0/46babe840d295ad94044bdba763bd41b10dc50d60f00e3e7b441465db171dc54c8f33ba44212db40e84aba3a72c23d642fa5a807e778e60049ad7d860d100680
   languageName: node
   linkType: hard
 
