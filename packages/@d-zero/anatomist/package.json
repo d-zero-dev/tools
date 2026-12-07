@@ -43,7 +43,7 @@
 		"@d-zero/dealer": "1.14.2",
 		"@d-zero/puppeteer-page-scan": "4.7.3",
 		"@d-zero/shared": "0.23.2",
-		"puppeteer": "25.15.0"
+		"puppeteer": "25.19.0"
 	},
 	"repository": {
 		"type": "git",
