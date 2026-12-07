@@ -733,7 +733,7 @@ __metadata:
   resolution: "@d-zero/notion@workspace:packages/@d-zero/notion"
   dependencies:
     "@d-zero/shared": "npm:0.23.2"
-    "@notionhq/client": "npm:5.22.0"
+    "@notionhq/client": "npm:5.34.0"
   languageName: unknown
   linkType: soft
 
@@ -1803,10 +1803,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@notionhq/client@npm:5.22.0":
-  version: 5.22.0
-  resolution: "@notionhq/client@npm:5.22.0"
-  checksum: 10c0/760edac339f8956ae57962e403ebe4857a8236cc417410a521bd5bfd8a29f37b09eaeec8ed259743103f9934b3c07ba4692750cdaf5a6be5405485a4ae51e9dc
+"@notionhq/client@npm:5.34.0":
+  version: 5.34.0
+  resolution: "@notionhq/client@npm:5.34.0"
+  checksum: 10c0/1d4cb0fff9d93e7dab389fc5a2d93c154671f1049448e37453190c44d180135c7f3082f28468e451cf42afba1acf23e1f1158c59df13ca9c267fe61741e28bce
   languageName: node
   linkType: hard
 
