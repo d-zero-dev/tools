@@ -563,7 +563,7 @@ __metadata:
     diff: "npm:9.0.0"
     front-matter: "npm:4.0.2"
     jimp: "npm:1.7.0"
-    kuromojin: "npm:3.0.1"
+    kuromojin: "npm:3.1.0"
     minimist: "npm:1.2.8"
     parse-diff: "npm:0.14.0"
     pixelmatch: "npm:7.2.0"
@@ -7012,7 +7012,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"kuromojin@npm:3.0.1, kuromojin@npm:^3.0.0":
+"kuromojin@npm:3.1.0, kuromojin@npm:^3.1.0":
+  version: 3.1.0
+  resolution: "kuromojin@npm:3.1.0"
+  checksum: 10c0/0acbd30fed89540bae5aa6390cbc0f5e3d738451b83371fb737a70445e6e3b599555089cdbccd942e4b3a886cab66cca20848f7685d958a8c4bb5fa873c2e331
+  languageName: node
+  linkType: hard
+
+"kuromojin@npm:^3.0.0":
   version: 3.0.1
   resolution: "kuromojin@npm:3.0.1"
   dependencies:
@@ -7020,13 +7027,6 @@ __metadata:
     kuromoji: "npm:0.1.2"
     lru_map: "npm:^0.4.1"
   checksum: 10c0/9ea7e99cafd2e64fb58a7c620228735db8efeb68c76d189122a07c509d777bc96a15a3ef98ae0f0137becb0bc14cfd0ac012088a7db46feb80b0827f5699451a
-  languageName: node
-  linkType: hard
-
-"kuromojin@npm:^3.1.0":
-  version: 3.1.0
-  resolution: "kuromojin@npm:3.1.0"
-  checksum: 10c0/0acbd30fed89540bae5aa6390cbc0f5e3d738451b83371fb737a70445e6e3b599555089cdbccd942e4b3a886cab66cca20848f7685d958a8c4bb5fa873c2e331
   languageName: node
   linkType: hard
 
