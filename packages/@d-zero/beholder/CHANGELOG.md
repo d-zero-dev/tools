@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.0.4](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fbeholder%405.0.3...%40d-zero%2Fbeholder%405.0.4) (2026-12-07)
+
+### Bug Fixes
+
+* **beholder:** ignore third-party network resets when scraping ([f9ba826](https://github.com/d-zero-dev/tools/commit/f9ba826d31af416ec68a04fab3bd4cfda73cccce))
+
+
 ## [5.0.3](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fbeholder%405.0.2...%40d-zero%2Fbeholder%405.0.3) (2026-11-13)
 
 ### Bug Fixes
