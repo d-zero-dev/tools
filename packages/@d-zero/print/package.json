@@ -38,7 +38,7 @@
 		"dayjs": "1.11.23",
 		"front-matter": "4.0.2",
 		"minimist": "1.2.8",
-		"puppeteer": "25.19.0"
+		"puppeteer": "26.0.0"
 	},
 	"repository": {
 		"type": "git",
