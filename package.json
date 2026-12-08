@@ -24,7 +24,7 @@
 	],
 	"resolutions": {
 		"google-auth-library": "10.9.1",
-		"nx/undici": "7.30.4"
+		"nx/undici": "7.30.5"
 	},
 	"config": {
 		"commitizen": {
