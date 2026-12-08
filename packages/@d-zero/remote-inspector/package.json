@@ -35,7 +35,7 @@
 	"devDependencies": {
 		"@types/diff": "8.0.0",
 		"@types/ssh2-sftp-client": "9.0.6",
-		"typescript": "6.0.3"
+		"typescript": "7.0.2"
 	},
 	"publishConfig": {
 		"access": "public"
