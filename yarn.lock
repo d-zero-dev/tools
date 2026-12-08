@@ -698,7 +698,7 @@ __metadata:
     ansi-colors: "npm:4.1.3"
     diff: "npm:9.0.0"
     dotenv: "npm:18.0.10"
-    ssh2-sftp-client: "npm:12.1.1"
+    ssh2-sftp-client: "npm:13.0.1"
     typescript: "npm:7.0.2"
   bin:
     remote-inspector: dist/cli.js
@@ -3124,7 +3124,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/ssh2@npm:^1.0.0":
+"@types/ssh2@npm:^1.0.0, @types/ssh2@npm:^1.15.6":
   version: 1.15.6
   resolution: "@types/ssh2@npm:1.15.6"
   dependencies:
@@ -9763,17 +9763,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ssh2-sftp-client@npm:12.1.1":
-  version: 12.1.1
-  resolution: "ssh2-sftp-client@npm:12.1.1"
+"ssh2-sftp-client@npm:13.0.1":
+  version: 13.0.1
+  resolution: "ssh2-sftp-client@npm:13.0.1"
   dependencies:
+    "@types/ssh2": "npm:^1.15.6"
     concat-stream: "npm:^2.0.0"
-    ssh2: "npm:^1.16.0"
-  checksum: 10c0/1f625782f757e9f8864b607a6ac4ffbd58f39a176ca7d8e49d13f3571edd483a66b7fa93e21885f27fe457f11a2b6ca2272eb14f76d2b19c69aa2fae8abeb638
+    ssh2: "npm:^1.17.0"
+  checksum: 10c0/dfe03edde17ce9878643d51adfe9f0fdd5a5e9ccbbd6af81f3d1d293dfbf251cb54da69d07dce759b2af8caf6b2080caafbff406fe58f2458ee454f0db5d24cf
   languageName: node
   linkType: hard
 
-"ssh2@npm:^1.16.0":
+"ssh2@npm:^1.17.0":
   version: 1.17.0
   resolution: "ssh2@npm:1.17.0"
   dependencies:
