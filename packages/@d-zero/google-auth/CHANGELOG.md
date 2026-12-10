@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.7.8](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fgoogle-auth%400.7.7...%40d-zero%2Fgoogle-auth%400.7.8) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update dependency dotenv to v18 ([338bea8](https://github.com/d-zero-dev/tools/commit/338bea81ae9edcfce3707dbf42446551222d8526))
+* **deps:** update google-apis ([666ba10](https://github.com/d-zero-dev/tools/commit/666ba109f5a729de582ddd4e6f63582eccb6649c))
+
+
 ## [0.7.7](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fgoogle-auth%400.7.6...%40d-zero%2Fgoogle-auth%400.7.7) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/google-auth

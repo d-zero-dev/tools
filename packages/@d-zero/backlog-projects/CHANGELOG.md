@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.6.26](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fbacklog-projects%400.6.25...%40d-zero%2Fbacklog-projects%400.6.26) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update dependency dayjs to v1.11.23 ([042ab3e](https://github.com/d-zero-dev/tools/commit/042ab3e3b83d610d42e948e3d9590c2bd624702b))
+* **deps:** update dependency dotenv to v18 ([338bea8](https://github.com/d-zero-dev/tools/commit/338bea81ae9edcfce3707dbf42446551222d8526))
+
+
 ## [0.6.25](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fbacklog-projects%400.6.24...%40d-zero%2Fbacklog-projects%400.6.25) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/backlog-projects

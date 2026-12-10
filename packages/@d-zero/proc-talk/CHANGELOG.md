@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.4.34](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fproc-talk%400.4.33...%40d-zero%2Fproc-talk%400.4.34) (2026-12-10)
+
+**Note:** Version bump only for package @d-zero/proc-talk
+
+
+
+
+
 ## [0.4.33](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fproc-talk%400.4.32...%40d-zero%2Fproc-talk%400.4.33) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/proc-talk

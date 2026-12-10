@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.30](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fnotion%402.0.29...%40d-zero%2Fnotion%402.0.30) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update dependency @notionhq/client to v5.34.0 ([5e93b1c](https://github.com/d-zero-dev/tools/commit/5e93b1cb09e8e869d8d940741857776457b678d9))
+
+
 ## [2.0.29](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fnotion%402.0.28...%40d-zero%2Fnotion%402.0.29) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/notion

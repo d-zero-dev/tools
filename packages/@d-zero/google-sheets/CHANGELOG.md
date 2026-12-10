@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.13.2](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fgoogle-sheets%400.13.1...%40d-zero%2Fgoogle-sheets%400.13.2) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update dependency dotenv to v18 ([338bea8](https://github.com/d-zero-dev/tools/commit/338bea81ae9edcfce3707dbf42446551222d8526))
+* **deps:** update google-apis ([666ba10](https://github.com/d-zero-dev/tools/commit/666ba109f5a729de582ddd4e6f63582eccb6649c))
+
+
 ## [0.13.1](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fgoogle-sheets%400.13.0...%40d-zero%2Fgoogle-sheets%400.13.1) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/google-sheets

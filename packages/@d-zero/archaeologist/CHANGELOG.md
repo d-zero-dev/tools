@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.27](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Farchaeologist%404.0.26...%40d-zero%2Farchaeologist%404.0.27) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update dependency jimp to v1.7.0 ([137c13b](https://github.com/d-zero-dev/tools/commit/137c13b9fe4b879027113ed13a527ffe60492c2c))
+* **deps:** update dependency kuromojin to v3.1.0 ([a4accaf](https://github.com/d-zero-dev/tools/commit/a4accaf3d6ea74e14eb2b22f834fe35f5a763b09))
+* **deps:** update dependency parse-diff to v0.14.0 ([3fa734f](https://github.com/d-zero-dev/tools/commit/3fa734f0df9f9e9515783b0e1fd5e77f6bdc5afd))
+* **deps:** update dependency puppeteer to v25.19.0 ([52fc86e](https://github.com/d-zero-dev/tools/commit/52fc86eea62a4b3954f3369f2a874f668c0b6205))
+* **deps:** update dependency puppeteer to v26 ([0489779](https://github.com/d-zero-dev/tools/commit/0489779332241dc4f46b512e9a9f07d9e3d7fc95))
+* **deps:** update image-processing ([6aee6e5](https://github.com/d-zero-dev/tools/commit/6aee6e51c6320f6a39559f557e05e92df9a1ae00))
+
+
 ## [4.0.26](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Farchaeologist%404.0.25...%40d-zero%2Farchaeologist%404.0.26) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/archaeologist

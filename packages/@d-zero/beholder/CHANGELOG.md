@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.0.5](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fbeholder%405.0.4...%40d-zero%2Fbeholder%405.0.5) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update dependency puppeteer to v25.19.0 ([52fc86e](https://github.com/d-zero-dev/tools/commit/52fc86eea62a4b3954f3369f2a874f668c0b6205))
+* **deps:** update dependency puppeteer to v26 ([0489779](https://github.com/d-zero-dev/tools/commit/0489779332241dc4f46b512e9a9f07d9e3d7fc95))
+* **deps:** update dependency simple-wappalyzer to v1.1.111 ([7b50eed](https://github.com/d-zero-dev/tools/commit/7b50eed30dc3c29cdd5f4f3f1525a3f678c23190))
+* **deps:** update dependency simple-wappalyzer to v2 ([ec4349e](https://github.com/d-zero-dev/tools/commit/ec4349e38b742482130197e39195e8740b8f12b2))
+
+
 ## [5.0.4](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fbeholder%405.0.3...%40d-zero%2Fbeholder%405.0.4) (2026-12-07)
 
 ### Bug Fixes

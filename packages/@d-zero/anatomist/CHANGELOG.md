@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.3.12](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fanatomist%400.3.11...%40d-zero%2Fanatomist%400.3.12) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update dependency puppeteer to v25.19.0 ([52fc86e](https://github.com/d-zero-dev/tools/commit/52fc86eea62a4b3954f3369f2a874f668c0b6205))
+* **deps:** update dependency puppeteer to v26 ([0489779](https://github.com/d-zero-dev/tools/commit/0489779332241dc4f46b512e9a9f07d9e3d7fc95))
+
+
 ## [0.3.11](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fanatomist%400.3.10...%40d-zero%2Fanatomist%400.3.11) (2026-12-07)
 
 **Note:** Version bump only for package @d-zero/anatomist

@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.2.17](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Ffilematch%401.2.16...%40d-zero%2Ffilematch%401.2.17) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update dependency follow-redirects to v1.16.3 ([f159c34](https://github.com/d-zero-dev/tools/commit/f159c34827c745b6b6c9c20b7011fabd6c504cb3))
+
+
 ## [1.2.16](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Ffilematch%401.2.15...%40d-zero%2Ffilematch%401.2.16) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/filematch

@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.23.3](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fshared%400.23.2...%40d-zero%2Fshared%400.23.3) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update dependency dayjs to v1.11.23 ([042ab3e](https://github.com/d-zero-dev/tools/commit/042ab3e3b83d610d42e948e3d9590c2bd624702b))
+* **deps:** update dependency sanitize-filename to v1.6.5 ([58cd11c](https://github.com/d-zero-dev/tools/commit/58cd11c99ec46b9d8ee8c63715334d7f8081e96f))
+
+
 ## [0.23.2](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fshared%400.23.1...%40d-zero%2Fshared%400.23.2) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/shared

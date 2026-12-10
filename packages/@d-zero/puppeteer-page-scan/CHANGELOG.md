@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.7.4](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fpuppeteer-page-scan%404.7.3...%40d-zero%2Fpuppeteer-page-scan%404.7.4) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update dependency puppeteer to v25.19.0 ([52fc86e](https://github.com/d-zero-dev/tools/commit/52fc86eea62a4b3954f3369f2a874f668c0b6205))
+* **deps:** update dependency puppeteer to v26 ([0489779](https://github.com/d-zero-dev/tools/commit/0489779332241dc4f46b512e9a9f07d9e3d7fc95))
+
+
 ## [4.7.3](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fpuppeteer-page-scan%404.7.2...%40d-zero%2Fpuppeteer-page-scan%404.7.3) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/puppeteer-page-scan

@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.11.12](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fa11y-check%400.11.11...%40d-zero%2Fa11y-check%400.11.12) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update dependency dayjs to v1.11.23 ([042ab3e](https://github.com/d-zero-dev/tools/commit/042ab3e3b83d610d42e948e3d9590c2bd624702b))
+* **deps:** update dependency dotenv to v18 ([338bea8](https://github.com/d-zero-dev/tools/commit/338bea81ae9edcfce3707dbf42446551222d8526))
+
+
 ## [0.11.11](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fa11y-check%400.11.10...%40d-zero%2Fa11y-check%400.11.11) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/a11y-check
