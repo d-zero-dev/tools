@@ -1,6 +1,6 @@
 {
 	"name": "@d-zero/beholder",
-	"version": "5.0.4",
+	"version": "5.0.5",
 	"description": "Page-level scraper for web crawling and auditing",
 	"author": "D-ZERO",
 	"license": "MIT",
@@ -23,17 +23,17 @@
 		"clean": "tsc --build --clean"
 	},
 	"dependencies": {
-		"@d-zero/puppeteer-page-scan": "4.7.3",
-		"@d-zero/puppeteer-scroll": "4.0.15",
-		"@d-zero/shared": "0.23.2",
+		"@d-zero/puppeteer-page-scan": "4.7.4",
+		"@d-zero/puppeteer-scroll": "4.0.16",
+		"@d-zero/shared": "0.23.3",
 		"debug": "4.4.3",
-		"puppeteer": "25.15.0",
-		"simple-wappalyzer": "1.1.108"
+		"puppeteer": "26.0.0",
+		"simple-wappalyzer": "2.0.4"
 	},
 	"devDependencies": {
 		"@types/debug": "4.1.13",
-		"@types/jsdom": "28.0.3",
-		"jsdom": "29.1.1"
+		"@types/jsdom": "30.0.0",
+		"jsdom": "31.0.1"
 	},
 	"repository": {
 		"type": "git",

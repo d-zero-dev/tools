@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.14](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fhtml-distiller%402.0.13...%40d-zero%2Fhtml-distiller%402.0.14) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update dependency parse5 to v8.1.1 ([4772647](https://github.com/d-zero-dev/tools/commit/4772647ed59466766144fc9ad68c93fe5086afa7))
+* **deps:** update dependency prettier to v3.10.2 ([4e27c2a](https://github.com/d-zero-dev/tools/commit/4e27c2a0315b92334c65c29a4dbba3c691816a4c))
+
+
 ## [2.0.13](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fhtml-distiller%402.0.12...%40d-zero%2Fhtml-distiller%402.0.13) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/html-distiller

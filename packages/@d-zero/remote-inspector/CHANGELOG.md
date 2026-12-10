@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.6.20](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fremote-inspector%400.6.19...%40d-zero%2Fremote-inspector%400.6.20) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update dependency dotenv to v18 ([338bea8](https://github.com/d-zero-dev/tools/commit/338bea81ae9edcfce3707dbf42446551222d8526))
+* **deps:** update dependency ssh2-sftp-client to v13 ([e41b68c](https://github.com/d-zero-dev/tools/commit/e41b68cc5414253c39427b5f0f2e9b848e0bca77))
+
+
 ## [0.6.19](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fremote-inspector%400.6.18...%40d-zero%2Fremote-inspector%400.6.19) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/remote-inspector

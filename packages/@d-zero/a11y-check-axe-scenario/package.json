@@ -1,6 +1,6 @@
 {
 	"name": "@d-zero/a11y-check-axe-scenario",
-	"version": "0.5.46",
+	"version": "0.5.47",
 	"description": "Accessibility Checker Axe Scenario",
 	"author": "D-ZERO",
 	"license": "MIT",
@@ -26,18 +26,18 @@
 		"clean": "tsc --build --clean"
 	},
 	"dependencies": {
-		"@axe-core/puppeteer": "4.12.1",
-		"@d-zero/a11y-check-core": "0.7.23",
+		"@axe-core/puppeteer": "4.14.1",
+		"@d-zero/a11y-check-core": "0.7.24",
 		"@d-zero/db-wcag": "1.0.0-alpha.1",
-		"@d-zero/shared": "0.23.2"
+		"@d-zero/shared": "0.23.3"
 	},
 	"devDependencies": {
-		"axe-core": "4.12.1",
-		"puppeteer": "25.15.0"
+		"axe-core": "4.14.1",
+		"puppeteer": "26.0.0"
 	},
 	"peerDependencies": {
-		"axe-core": "4.12.1",
-		"puppeteer": "25.15.0"
+		"axe-core": "4.14.1",
+		"puppeteer": "26.0.0"
 	},
 	"repository": {
 		"type": "git",

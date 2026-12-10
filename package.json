@@ -23,8 +23,8 @@
 		"packages/@d-zero/*"
 	],
 	"resolutions": {
-		"google-auth-library": "10.9.0",
-		"nx/undici": "7.30.1"
+		"google-auth-library": "10.9.1",
+		"nx/undici": "8.14.1"
 	},
 	"config": {
 		"commitizen": {
@@ -35,24 +35,24 @@
 		}
 	},
 	"devDependencies": {
-		"@d-zero/commitlint-config": "6.0.0-alpha.3",
-		"@d-zero/lint-staged-config": "6.0.0-alpha.3",
+		"@d-zero/commitlint-config": "6.0.0-alpha.4",
+		"@d-zero/lint-staged-config": "6.0.0-alpha.4",
 		"@d-zero/oxlint-config": "6.0.0-alpha.3",
 		"@d-zero/release-automation": "0.1.4",
-		"@d-zero/textlint-config": "6.0.0-alpha.3",
-		"@d-zero/tsconfig": "2.0.0",
+		"@d-zero/textlint-config": "6.0.0-alpha.4",
+		"@d-zero/tsconfig": "2.0.1",
 		"husky": "9.1.7",
-		"lerna": "10.1.1",
-		"npm-run-all2": "9.0.3",
-		"oxfmt": "0.62.0",
+		"lerna": "10.1.3",
+		"npm-run-all2": "9.1.0",
+		"oxfmt": "0.81.0",
 		"oxlint": "1.77.0",
 		"oxlint-tsgolint": "7.0.2005",
-		"typescript": "6.0.3",
+		"typescript": "7.0.2",
 		"vitest": "4.1.12"
 	},
-	"packageManager": "yarn@4.17.0",
+	"packageManager": "yarn@4.19.0",
 	"volta": {
-		"node": "26.7.0",
-		"yarn": "4.17.0"
+		"node": "26.15.0",
+		"yarn": "4.19.0"
 	}
 }

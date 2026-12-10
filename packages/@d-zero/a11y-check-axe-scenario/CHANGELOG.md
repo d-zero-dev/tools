@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.5.47](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fa11y-check-axe-scenario%400.5.46...%40d-zero%2Fa11y-check-axe-scenario%400.5.47) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update axe to v4.14.1 ([6eca22e](https://github.com/d-zero-dev/tools/commit/6eca22e1870436ae86771bd8dc08592bb22728eb))
+* **deps:** update dependency puppeteer to v25.19.0 ([52fc86e](https://github.com/d-zero-dev/tools/commit/52fc86eea62a4b3954f3369f2a874f668c0b6205))
+* **deps:** update dependency puppeteer to v26 ([0489779](https://github.com/d-zero-dev/tools/commit/0489779332241dc4f46b512e9a9f07d9e3d7fc95))
+
+
 ## [0.5.46](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fa11y-check-axe-scenario%400.5.45...%40d-zero%2Fa11y-check-axe-scenario%400.5.46) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/a11y-check-axe-scenario

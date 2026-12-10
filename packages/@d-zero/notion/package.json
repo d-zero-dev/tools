@@ -1,6 +1,6 @@
 {
 	"name": "@d-zero/notion",
-	"version": "2.0.29",
+	"version": "2.0.30",
 	"description": "A simple Notion API client for D-ZERO tools",
 	"author": "D-ZERO",
 	"license": "MIT",
@@ -29,8 +29,8 @@
 		"clean": "tsc --build --clean"
 	},
 	"dependencies": {
-		"@d-zero/shared": "0.23.2",
-		"@notionhq/client": "5.22.0"
+		"@d-zero/shared": "0.23.3",
+		"@notionhq/client": "5.34.0"
 	},
 	"repository": {
 		"type": "git",
