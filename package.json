@@ -23,7 +23,7 @@
 		"packages/@d-zero/*"
 	],
 	"resolutions": {
-		"google-auth-library": "10.9.1",
+		"google-auth-library": "11.4.0",
 		"nx/undici": "8.14.1"
 	},
 	"config": {
