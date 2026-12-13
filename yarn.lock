@@ -8189,11 +8189,11 @@ __metadata:
   linkType: hard
 
 "opentype.js@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "opentype.js@npm:2.0.0"
+  version: 2.0.1
+  resolution: "opentype.js@npm:2.0.1"
   bin:
     ot: bin/ot
-  checksum: 10c0/85539aca7b99ec10019adcdd2bcc74d0ab2757277f775394826db0fb465c5e075fa67cff83ce30082c990640225c1c678ddd23c1ba1c9580d167335ad5300b91
+  checksum: 10c0/f495de3535e5c678e53cce2f1c2f485cebe13256ddbcacb9967c700f3f0558807a28fa7dbcb177952b1b8ff15e8369cf414ee14bfc7647eb0e9fd4ce96a977d0
   languageName: node
   linkType: hard
 
