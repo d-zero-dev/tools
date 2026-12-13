@@ -496,7 +496,7 @@ __metadata:
   dependencies:
     "@d-zero/readtext": "npm:1.2.2"
     "@types/follow-redirects": "npm:1.14.4"
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
     follow-redirects: "npm:1.16.3"
     minimist: "npm:1.2.8"
   bin:
@@ -673,7 +673,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@d-zero/readtext@workspace:packages/@d-zero/readtext"
   dependencies:
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
   languageName: unknown
   linkType: soft
 
@@ -3143,7 +3143,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:*, @types/node@npm:26.6.11":
+"@types/node@npm:*":
   version: 26.6.11
   resolution: "@types/node@npm:26.6.11"
   dependencies:
@@ -3156,6 +3156,15 @@ __metadata:
   version: 16.9.1
   resolution: "@types/node@npm:16.9.1"
   checksum: 10c0/17877153b2fe748e85dd85432c7d6776cfaced7fd69f1998d005812d4865ac02e192a3adde7869ba8f449550f0a80ea6e3369e449a07c587e71222c56478e7d4
+  languageName: node
+  linkType: hard
+
+"@types/node@npm:26.6.12":
+  version: 26.6.12
+  resolution: "@types/node@npm:26.6.12"
+  dependencies:
+    undici-types: "npm:~8.9.0"
+  checksum: 10c0/b14bf7f9c70115e5fb5d908e59546ec1573a3f04b3df49d49f35e1f439871361e52f585c7e4cb1c4d49e4246aa06f6909bce2570b63803eee13ccfa555786d31
   languageName: node
   linkType: hard
 
