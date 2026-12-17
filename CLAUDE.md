@@ -67,7 +67,7 @@ D-ZERO 株式会社の Web 開発・テスト・自動化ツール群（`@d-zero
     - 本体と型定義のペア（`debug` + `@types/debug`、`diff` + `@types/diff`等）
     - `resolutions`で固定している`google-auth-library`とその利用側
     - 自前の`@d-zero/*` config 系パッケージ群
-  - 判断基準は「**片方だけバージョンが上がった状態でビルドと型チェックが通るか**」。通らないなら同じ`groupName`にまとめる
+  - グループ化の基準は「**片方だけバージョンが上がった状態でビルドと型チェックが通るか**」。通らないなら同じ`groupName`にまとめる
 - グループ化を怠ると、Renovate が個別に PR を作り、片方だけマージされた中間状態で CI が赤になる。結果として**両方の PR がマージできなくなる**
 - グルーピングの現状は`git branch -r --list 'origin/renovate/*'`で確認できる。`*-monorepo`サフィックスのブランチは`group:monorepos`による自動グループ
 
