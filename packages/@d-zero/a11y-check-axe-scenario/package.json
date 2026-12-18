@@ -33,11 +33,11 @@
 	},
 	"devDependencies": {
 		"axe-core": "4.14.1",
-		"puppeteer": "26.1.0"
+		"puppeteer": "26.2.0"
 	},
 	"peerDependencies": {
 		"axe-core": "4.14.1",
-		"puppeteer": "26.1.0"
+		"puppeteer": "26.2.0"
 	},
 	"repository": {
 		"type": "git",
