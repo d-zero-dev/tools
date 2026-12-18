@@ -35,10 +35,10 @@
 		"puppeteer-extra-plugin-stealth": "2.11.2"
 	},
 	"devDependencies": {
-		"puppeteer": "26.1.0"
+		"puppeteer": "26.2.0"
 	},
 	"peerDependencies": {
-		"puppeteer": "26.1.0"
+		"puppeteer": "26.2.0"
 	},
 	"repository": {
 		"type": "git",
