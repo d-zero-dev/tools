@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.3.2](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Froar%402.3.1...%40d-zero%2Froar%402.3.2) (2026-12-19)
+
+### Bug Fixes
+
+* **deps:** update dependency yargs-parser to v22.0.1 ([c12ce09](https://github.com/d-zero-dev/tools/commit/c12ce098a8babb430243a43968bc0afddd33da85))
+
+
 ## [2.3.1](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Froar%402.3.0...%40d-zero%2Froar%402.3.1) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/roar

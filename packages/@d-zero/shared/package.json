@@ -1,6 +1,6 @@
 {
 	"name": "@d-zero/shared",
-	"version": "0.23.2",
+	"version": "0.23.3",
 	"description": "Shared utilities for D-ZERO tools",
 	"author": "D-ZERO",
 	"license": "MIT",
@@ -201,11 +201,11 @@
 	"dependencies": {
 		"@holiday-jp/holiday_jp": "2.5.2",
 		"await-event-emitter": "2.0.2",
-		"dayjs": "1.11.21",
+		"dayjs": "1.11.23",
 		"escape-string-regexp": "5.0.0",
 		"front-matter": "4.0.2",
 		"micromatch": "4.0.8",
-		"sanitize-filename": "1.6.4"
+		"sanitize-filename": "1.6.5"
 	},
 	"devDependencies": {
 		"@types/micromatch": "4.0.10"

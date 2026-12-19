@@ -32,7 +32,7 @@ jobs:
       - name: Detect docs-only changes
         id: filter
         if: github.event_name == 'pull_request'
-        uses: dorny/paths-filter@fbd0ab8f3e69293af611ebaee6363fc25e6d187d # v4.0.1
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         with:
           filters: |
             code:
@@ -65,7 +65,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: package.json
-      - run: npm install --global corepack@0.36.0
+      - run: npm install --global corepack@0.37.0
       - run: corepack enable
       - run: yarn install --immutable
       # The type-aware lint rules read the dist/*.d.ts of each package, so the lint runs after the build.
@@ -83,7 +83,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: package.json
-      - run: npm install --global corepack@0.36.0
+      - run: npm install --global corepack@0.37.0
       - run: corepack enable
       - run: yarn install --immutable
       - run: yarn release-automation commit-check --base ${{ github.base_ref }}
@@ -97,7 +97,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: package.json
-      - run: npm install --global corepack@0.36.0
+      - run: npm install --global corepack@0.37.0
       - run: corepack enable
       - run: yarn install --immutable
       - run: yarn release-automation lines-check
