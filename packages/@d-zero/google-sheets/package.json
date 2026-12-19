@@ -30,8 +30,8 @@
 		"@d-zero/google-auth": "0.7.7",
 		"@d-zero/shared": "0.23.2",
 		"debug": "4.4.3",
-		"gaxios": "7.3.1",
-		"googleapis": "173.0.0"
+		"gaxios": "8.4.0",
+		"googleapis": "191.0.0"
 	},
 	"devDependencies": {
 		"dotenv": "18.0.10"
