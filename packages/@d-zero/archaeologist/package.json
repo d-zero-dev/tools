@@ -45,7 +45,7 @@
 		"pixelmatch": "8.0.0",
 		"pngjs": "7.0.0",
 		"puppeteer": "26.3.0",
-		"strip-ansi": "7.2.0"
+		"strip-ansi": "8.0.0"
 	},
 	"devDependencies": {
 		"@types/diff": "8.0.0",
