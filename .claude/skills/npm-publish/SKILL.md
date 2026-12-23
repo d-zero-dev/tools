@@ -52,6 +52,16 @@ gh pr checks <number> --repo d-zero-dev/tools
 - 利用者に届く変更（`feat`・`fix`、公開パッケージの`dependencies`の変更）が変われば、未承認の Release PR は自動で作り直される。CI の設定や lint の設定など、利用者に届かない変更だけでは作り直されない（判断は`up-to-date`）。作り直したいときは、その Release PR を閉じて、手動起動する
 - 承認済み（1件でも Approve がある）Release PR は凍結されている。後続の変更は次の Release PR に入る
 - Lerna のリポジトリでは、Release PR が生成する`lerna.json`と`CHANGELOG.md`を、整形の検査（`.prettierignore`など）の対象外にしておく。対象だと、Release PR の`test`が整形の検査で落ちる
+- 前回のリリースより後の破壊的変更マーカーと`Behavior change`の段落を集め、リリース内容の一部としてユーザーに示す（付け方と、段階ごとの効果は`git`スキルの「破壊的変更と振る舞いの変更」）
+
+  ```bash
+  git fetch origin main release/dev
+  git log origin/main..origin/release/dev --format=%s | grep -E '^[a-z]+(\([^)]*\))?!:'
+  git log origin/main..origin/release/dev --format=%B | grep -iE '^(\* +)?BREAKING[ -]CHANGE:'
+  git log origin/main..origin/release/dev --grep='^Behavior change'
+  ```
+
+- Release PR の差分で、`1.0.0`以降のパッケージのメジャーが上がっていないかを見る。ユーザーが承認していないメジャーがあれば、Approve を求める前に示して、判断を仰ぐ
 
 # 4. マージ
 
@@ -74,7 +84,7 @@ gh run watch <run-id> --repo d-zero-dev/tools
 ```bash
 npm view <package> dist-tags
 npm view <package>@<version> dist.attestations.provenance.predicateType
-gh api repos/d-zero-dev/tools/git/ref/tags/v<version>
+gh api repos/d-zero-dev/tools/git/ref/tags/<package>@<version>
 ```
 
 - 現行系列では`latest`が動き、次メジャーでは`alpha`などのプレリリースのタグが動く
