@@ -30,12 +30,12 @@
 	},
 	"dependencies": {
 		"@d-zero/readtext": "1.2.2",
-		"follow-redirects": "1.16.2",
+		"follow-redirects": "1.16.3",
 		"minimist": "1.2.8"
 	},
 	"devDependencies": {
 		"@types/follow-redirects": "1.14.4",
-		"@types/node": "26.0.1"
+		"@types/node": "26.6.12"
 	},
 	"repository": {
 		"type": "git",

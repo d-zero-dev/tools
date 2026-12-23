@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: release
     steps:
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: publish-app
         with:
           client-id: ${{ vars.PUBLISH_APP_CLIENT_ID }}
@@ -36,7 +36,7 @@ jobs:
         with:
           node-version-file: package.json
           registry-url: https://registry.npmjs.org
-      - run: npm install --global corepack@0.36.0
+      - run: npm install --global corepack@0.37.0
       - run: corepack enable
       - run: yarn install --immutable
       - run: yarn build
