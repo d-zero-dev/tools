@@ -55,9 +55,14 @@
 			"addLabels": ["Dependencies: Production"]
 		},
 		{
-			"description": "Rule 1: every update automerges once the required CI passes, 0.x, majors and replacements included",
+			"description": "Rule 1: every update automerges once it is approved and the required CI passes, 0.x, majors and replacements included. The Approve App approves an update without the manual-review label",
 			"matchUpdateTypes": ["major", "minor", "patch", "pin", "digest", "replacement"],
 			"automerge": true
+		},
+		{
+			"description": "Rule 1: a person approves a major update and a replacement",
+			"matchUpdateTypes": ["major", "replacement"],
+			"addLabels": ["manual-review"]
 		},
 		{
 			"description": "Rule 11: pinGitHubActionDigestsToSemver raises each release as a version update; the digest update of the same commit carries no release date and never passes minimumReleaseAge",
@@ -183,13 +188,7 @@
 			"matchPackageNames": ["dayjs"]
 		},
 		{
-			"description": "Rule 57: the release automation changes how this repository publishes; a person reviews every update",
-			"matchPackageNames": ["@d-zero/release-automation"],
-			"automerge": false,
-			"addLabels": ["manual-review"]
-		},
-		{
-			"description": "Rule 57: the tests do not run the browser code (print, anatomist, archaeologist, puppeteer-dealer, a11y-check-axe-scenario), so a green CI does not show that a major update works",
+			"description": "Rule 57: the tests do not run the browser code (print, anatomist, archaeologist, puppeteer-dealer, a11y-check-axe-scenario), so a green CI does not show that a major update works; the pull request of a major update says so",
 			"matchPackageNames": [
 				"puppeteer",
 				"puppeteer-extra",
@@ -197,11 +196,12 @@
 				"@axe-core/puppeteer"
 			],
 			"matchUpdateTypes": ["major"],
-			"automerge": false,
-			"addLabels": ["manual-review"]
+			"prBodyNotes": [
+				"**CI が確かめていない更新です。** ブラウザで動くコード（print・anatomist・archaeologist・puppeteer-dealer・a11y-check-axe-scenario）をテストが実行しません。承認する前に、手元で動かして確かめてください。"
+			]
 		},
 		{
-			"description": "Rule 57: the tests do not run the calls to Google, Notion and Backlog (google-auth, google-sheets, notion, backlog-projects; some specs replace googleapis with a mock)",
+			"description": "Rule 57: the tests do not run the calls to Google, Notion and Backlog (google-auth, google-sheets, notion, backlog-projects; some specs replace googleapis with a mock); the pull request of a major update says so",
 			"matchPackageNames": [
 				"googleapis",
 				"google-auth-library",
@@ -209,11 +209,12 @@
 				"backlog-js"
 			],
 			"matchUpdateTypes": ["major"],
-			"automerge": false,
-			"addLabels": ["manual-review"]
+			"prBodyNotes": [
+				"**CI が確かめていない更新です。** Google・Notion・Backlog への呼び出し（google-auth・google-sheets・notion・backlog-projects）をテストが実行しません。承認する前に、手元で動かして確かめてください。"
+			]
 		},
 		{
-			"description": "Rule 57: the tests do not run the image comparison and combination of archaeologist, the SFTP connection of remote-inspector and the download of filematch",
+			"description": "Rule 57: the tests do not run the image comparison and combination of archaeologist, the SFTP connection of remote-inspector and the download of filematch; the pull request of a major update says so",
 			"matchPackageNames": [
 				"jimp",
 				"pixelmatch",
@@ -222,8 +223,9 @@
 				"follow-redirects"
 			],
 			"matchUpdateTypes": ["major"],
-			"automerge": false,
-			"addLabels": ["manual-review"]
+			"prBodyNotes": [
+				"**CI が確かめていない更新です。** archaeologist の画像の比較と合成、remote-inspector の SFTP 接続、filematch のダウンロードをテストが実行しません。承認する前に、手元で動かして確かめてください。"
+			]
 		}
 	]
 }
