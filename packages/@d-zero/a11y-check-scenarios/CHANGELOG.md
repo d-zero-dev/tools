@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.4.60](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fa11y-check-scenarios%400.4.59...%40d-zero%2Fa11y-check-scenarios%400.4.60) (2026-12-24)
+
+### Bug Fixes
+
+* **deps:** update dependency puppeteer to v25.19.0 ([52fc86e](https://github.com/d-zero-dev/tools/commit/52fc86eea62a4b3954f3369f2a874f668c0b6205))
+* **deps:** update dependency puppeteer to v26 ([0489779](https://github.com/d-zero-dev/tools/commit/0489779332241dc4f46b512e9a9f07d9e3d7fc95))
+* **deps:** update dependency puppeteer to v26.1.0 ([9bba9bd](https://github.com/d-zero-dev/tools/commit/9bba9bd086a703e2b5242729c4c666bcc61ab877))
+* **deps:** update dependency puppeteer to v26.2.0 ([c2ceab6](https://github.com/d-zero-dev/tools/commit/c2ceab6f8e7d8b47203eedc10bfd654cdc385453))
+* **deps:** update dependency puppeteer to v26.3.0 ([980d14e](https://github.com/d-zero-dev/tools/commit/980d14e7617a582acd37ebbb694ff8bfcca4744f))
+
+
 ## [0.4.59](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fa11y-check-scenarios%400.4.58...%40d-zero%2Fa11y-check-scenarios%400.4.59) (2026-11-13)
 
 **Note:** Version bump only for package @d-zero/a11y-check-scenarios
