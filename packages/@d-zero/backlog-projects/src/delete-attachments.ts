@@ -1,8 +1,12 @@
+import type {
+	AttachmentTarget,
+	DeletionPlan,
+	PlanAttachmentDeletionParams,
+} from './plan-attachment-deletion.js';
 import type { Backlog } from 'backlog-js';
-import type { Issue } from 'backlog-js/dist/types/entity.js';
 
 import { createWriteStream } from 'node:fs';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pipeline } from 'node:stream/promises';
 
@@ -13,209 +17,144 @@ import { retryCall } from '@d-zero/shared/retry';
 import c from 'ansi-colors';
 import dayjs from 'dayjs';
 
-interface DeleteAttachmentsParams {
+import { API_DELAY_MS, RETRY_OPTIONS } from './api-pacing.js';
+import { describeError } from './describe-error.js';
+import { planAttachmentDeletion } from './plan-attachment-deletion.js';
+
+export interface DeleteAttachmentsParams extends PlanAttachmentDeletionParams {
+	readonly outDir: string;
 	/**
-	 * この日付以前（この日を含む）に最終更新された課題が対象。
-	 * Backlog API の updatedUntil パラメータに渡される。
-	 * 例: '2024-01-01' → 2024年1月1日以前に更新された課題
+	 * 対象を集め終えたあと、削除を始める前に 1 度だけ呼ばれる。`false`を返すと何も削除しない。
+	 * 省略すると確認なしで削除する。対象が無いときは呼ばれない。
 	 */
-	updatedUntil: string;
-	outDir: string;
-	verbose?: boolean;
+	readonly confirm?: (plan: DeletionPlan) => boolean | Promise<boolean>;
 }
 
-type Task =
-	| { readonly kind: 'collector' }
-	| {
-			readonly kind: 'attachment';
-			readonly issueKey: string;
-			readonly projectKey: string;
-			readonly attachment: Issue.Issue['attachments'][number];
-	  };
-
-const BATCH_SIZE = 20;
-const ISSUES_PER_REQUEST = 100;
-const API_DELAY_MS = 1000;
-const RETRY_OPTIONS = {
-	retries: 5,
-	interval: { random: { min: 5000, max: 15_000 } },
-};
+export interface DeleteAttachmentsResult {
+	/** `confirm`が`false`を返したため、何も削除しなかった */
+	readonly canceled: boolean;
+	readonly deletedCount: number;
+	readonly failures: readonly {
+		readonly issueKey: string;
+		readonly fileName: string;
+		readonly reason: string;
+	}[];
+}
 
 /**
+ * 基準日以前に最終更新された課題の添付ファイルを、`outDir`に保存してから Backlog から削除する。
  *
+ * 対象をすべて集め終えてから削除を始める。検索と並行して削除すると、検索結果が縮んで
+ * ページの境目がずれ、一部の課題が対象から漏れるため。
+ *
+ * 1 件の失敗では止まらず、失敗したファイルを`failures`に入れて残りを続ける。
+ * 保存に失敗したファイルと、保存したサイズが Backlog のサイズと違うファイルは削除しない。
  * @param backlog
  * @param params
+ * @example
+ * ```ts
+ * const { deletedCount, failures } = await deleteAttachments(createBacklogClient(), {
+ *   updatedUntil: '2024-01-01',
+ *   outDir: './backup',
+ *   confirm: (plan) => plan.targets.length < 100,
+ * });
+ * ```
  */
 export async function deleteAttachments(
 	backlog: Backlog,
 	params: DeleteAttachmentsParams,
-) {
-	const { updatedUntil, outDir, verbose } = params;
-	const projectKeyCache = new Map<number, string>();
-	let processedCount = 0;
-	let totalAttachments = 0;
-	let totalSize = 0;
-	let issueCount = 0;
-	let collectionDone = false;
+): Promise<DeleteAttachmentsResult> {
+	const { outDir, verbose, confirm } = params;
+	const plan = await planAttachmentDeletion(backlog, params);
+	const total = plan.targets.length;
 
-	const resolveProjectKey = async (projectId: number) => {
-		const cached = projectKeyCache.get(projectId);
-		if (cached) {
-			return cached;
-		}
-		await delay(API_DELAY_MS);
-		const project = await retryCall(() => backlog.getProject(projectId), RETRY_OPTIONS);
-		projectKeyCache.set(projectId, project.projectKey);
-		return project.projectKey;
-	};
+	if (total === 0) {
+		return { canceled: false, deletedCount: 0, failures: [] };
+	}
 
-	await deal<Task>(
-		[{ kind: 'collector' }],
-		(task, update, _index, setLineHeader, push) => {
-			if (task.kind === 'collector') {
-				return async () => {
-					update('%braille% プロジェクト一覧を取得中%dots%');
+	if (confirm && !(await confirm(plan))) {
+		return { canceled: true, deletedCount: 0, failures: [] };
+	}
 
-					const [archivedProjects, activeProjects] = await Promise.all([
-						retryCall(() => backlog.getProjects({ archived: true }), RETRY_OPTIONS),
-						retryCall(() => backlog.getProjects({ archived: false }), RETRY_OPTIONS),
-					]);
-					const allProjects = [...archivedProjects, ...activeProjects];
-					const totalBatches = Math.ceil(allProjects.length / BATCH_SIZE);
+	const failures: { issueKey: string; fileName: string; reason: string }[] = [];
+	let deletedCount = 0;
+	let deletedSize = 0;
 
-					for (const p of allProjects) {
-						projectKeyCache.set(p.id, p.projectKey);
-					}
+	await deal<AttachmentTarget>(
+		plan.targets,
+		(target, update, _index, setLineHeader) => async () => {
+			const { issueKey, attachment } = target;
+			setLineHeader(`${c.bgWhite(c.black(` ${issueKey} `))} `);
 
-					for (let i = 0; i < allProjects.length; i += BATCH_SIZE) {
-						const batch = allProjects.slice(i, i + BATCH_SIZE);
-						const projectIds = batch.map((p) => p.id);
-						const batchIndex = Math.floor(i / BATCH_SIZE) + 1;
-
-						update(
-							`%braille% ${c.gray(batch.map((p) => p.projectKey).join(', '))}: バッチ ${batchIndex}/${totalBatches} 課題を検索中%dots%`,
-						);
-
-						let hasMore = true;
-						let offset = 0;
-
-						while (hasMore) {
-							await delay(API_DELAY_MS);
-
-							const issues = await retryCall(
-								() =>
-									backlog.getIssues({
-										projectId: projectIds,
-										attachment: true,
-										count: ISSUES_PER_REQUEST,
-										offset,
-										updatedUntil,
-									}),
-								RETRY_OPTIONS,
-							);
-
-							if (issues.length === 0) {
-								break;
-							}
-
-							for (const issue of issues) {
-								if (issue.attachments.length === 0) {
-									continue;
-								}
-
-								issueCount++;
-								const projectKey = await resolveProjectKey(issue.projectId);
-
-								for (const attachment of issue.attachments) {
-									totalAttachments++;
-									await push({
-										kind: 'attachment',
-										issueKey: issue.issueKey,
-										projectKey,
-										attachment,
-									});
-								}
-							}
-
-							offset += issues.length;
-
-							if (issues.length < ISSUES_PER_REQUEST) {
-								hasMore = false;
-							}
-						}
-					}
-
-					collectionDone = true;
-					update(
-						`${c.green('✓')} 収集完了 | 課題: ${issueCount} | ファイル: ${totalAttachments}`,
-					);
-				};
+			try {
+				await saveAndDelete(backlog, target, outDir, update);
+				deletedCount++;
+				deletedSize += attachment.size;
+				update(`${c.green('✓')} ${attachment.name} (${kbSize(attachment.size)})`);
+			} catch (error) {
+				// deal() はタスクの例外を捕まえず、投げるとプロセスごと落ちて残りが処理されない。
+				const reason = describeError(error);
+				failures.push({ issueKey, fileName: attachment.name, reason });
+				update(`${c.red('✗')} ${attachment.name}: ${reason}`);
 			}
-
-			return async () => {
-				setLineHeader(`${c.bgWhite(c.black(` ${task.issueKey} `))} `);
-				update(`${task.attachment.name}: ダウンロード中%dots%`);
-
-				const issueDir = path.join(outDir, task.projectKey, task.issueKey);
-				await mkdir(issueDir, { recursive: true });
-
-				const filePath = path.join(
-					issueDir,
-					`${dayjs(task.attachment.created).format('YYYYMMDD')}_${task.attachment.id}_${task.attachment.name}`,
-				);
-
-				const fileData = await retryCall(
-					() => backlog.getIssueAttachment(task.issueKey, task.attachment.id),
-					RETRY_OPTIONS,
-				);
-				await pipeline(fileData.body, createWriteStream(filePath));
-				totalSize += task.attachment.size;
-
-				update(`${task.attachment.name} (${kbSize(task.attachment.size)}): 削除中%dots%`);
-
-				await delay(API_DELAY_MS);
-
-				const deleteResult = await retryCall(
-					() => backlog.deleteIssueAttachment(task.issueKey, String(task.attachment.id)),
-					RETRY_OPTIONS,
-				);
-
-				const metaPath = `${filePath}.json`;
-				await writeFile(metaPath, JSON.stringify(deleteResult, null, 2));
-
-				processedCount++;
-				update(
-					`${c.green('✓')} ${task.attachment.name} (${kbSize(task.attachment.size)})`,
-				);
-			};
 		},
 		{
 			limit: 6,
 			verbose,
 			interval: API_DELAY_MS,
-			header: () => {
-				if (
-					collectionDone &&
-					processedCount === totalAttachments &&
-					totalAttachments > 0
-				) {
-					return c.bold.green(
-						`✓ 完了 | 課題: ${issueCount} | ファイル: ${processedCount}/${totalAttachments} | ${kbSize(totalSize)}`,
-					);
-				}
-				const pct =
-					totalAttachments > 0
-						? Math.round((processedCount / totalAttachments) * 100)
-						: 0;
-				if (collectionDone) {
-					return `${c.bold.cyan('処理中')} %earth% ${processedCount}/${totalAttachments} (${pct}%) | 課題: ${issueCount} | ${kbSize(totalSize)}`;
-				}
-				return `${c.bold.cyan('収集＆処理中')} %earth% ${processedCount}/${totalAttachments} (${pct}%) | 課題: ${issueCount} | ${kbSize(totalSize)}`;
+			header: (progress, done) => {
+				const failed = failures.length > 0 ? ` | 失敗: ${failures.length}` : '';
+				const counts = `${done}/${total} (${Math.round(progress * 100)}%) | ${kbSize(deletedSize)}${failed}`;
+				return done === total
+					? c.bold.green(`✓ 完了 | ${counts}`)
+					: `${c.bold.cyan('処理中')} %earth% ${counts}`;
 			},
 		},
 	);
 
-	if (totalAttachments === 0) {
-		process.stderr.write(c.bold.yellow('対象の添付ファイルはありません') + '\n');
+	return { canceled: false, deletedCount, failures };
+}
+
+/**
+ * 添付ファイルを 1 件保存し、保存できたときだけ Backlog から削除する。
+ * @param backlog
+ * @param target
+ * @param outDir
+ * @param update
+ */
+async function saveAndDelete(
+	backlog: Backlog,
+	target: AttachmentTarget,
+	outDir: string,
+	update: (log: string) => void,
+) {
+	const { issueKey, projectKey, attachment } = target;
+	const issueDir = path.join(outDir, projectKey, issueKey);
+	const filePath = path.join(
+		issueDir,
+		`${dayjs(attachment.created).format('YYYYMMDD')}_${attachment.id}_${attachment.name}`,
+	);
+
+	update(`${attachment.name}: ダウンロード中%dots%`);
+	await mkdir(issueDir, { recursive: true });
+	const fileData = await retryCall(
+		() => backlog.getIssueAttachment(issueKey, attachment.id),
+		RETRY_OPTIONS,
+	);
+	await pipeline(fileData.body, createWriteStream(filePath));
+
+	const { size: savedSize } = await stat(filePath);
+	if (savedSize !== attachment.size) {
+		throw new Error(
+			`保存したサイズが一致しないため、削除しませんでした（Backlog: ${attachment.size} バイト、保存: ${savedSize} バイト）`,
+		);
 	}
+
+	update(`${attachment.name} (${kbSize(attachment.size)}): 削除中%dots%`);
+	await delay(API_DELAY_MS);
+	const deleteResult = await retryCall(
+		() => backlog.deleteIssueAttachment(issueKey, String(attachment.id)),
+		RETRY_OPTIONS,
+	);
+	await writeFile(`${filePath}.json`, JSON.stringify(deleteResult, null, 2));
 }
