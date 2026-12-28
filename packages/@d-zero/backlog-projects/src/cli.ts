@@ -12,7 +12,11 @@ import { assign } from './assign.js';
 import { createBacklogClient } from './create-backlog-client.js';
 import { roles } from './define.js';
 import { deleteAttachments } from './delete-attachments.js';
+import { describeError } from './describe-error.js';
+import { formatDeletionPlan } from './format-deletion-plan.js';
 import { getBacklogProjectIdFromUrl } from './get-backlog-project-id-from-url.js';
+import { isValidDate } from './is-valid-date.js';
+import { planAttachmentDeletion } from './plan-attachment-deletion.js';
 
 const require = createRequire(import.meta.url);
 const pkg = require('../package.json') as { name: string; version: string };
@@ -20,6 +24,7 @@ const pkg = require('../package.json') as { name: string; version: string };
 dotenv.config();
 
 const cli = minimist(process.argv.slice(2), {
+	boolean: ['assign', 'delete', 'dry-run', 'version', 'verbose'],
 	alias: {
 		a: 'assign',
 		d: 'delete',
@@ -34,9 +39,24 @@ if (cli.version === true) {
 	process.exit(0);
 }
 
-const backlog = createBacklogClient();
+try {
+	if (cli.assign) {
+		await runAssign();
+	} else if (cli.delete) {
+		await runDelete();
+	}
+} catch (error) {
+	// Node.js の既定の表示に任せない。エラーのプロパティにある URL から API キーが出るため。
+	// プロンプトを Ctrl+C で閉じると、Enquirer は空文字列を投げる。
+	process.stderr.write(`${describeError(error) || '中断しました'}\n`);
+	process.exitCode = 1;
+}
 
-if (cli.assign) {
+/**
+ * プロンプトで指定されたプロジェクトに、タスクを一括登録する。
+ */
+async function runAssign() {
+	const backlog = createBacklogClient();
 	const users = await backlog.getUsers();
 	const dzUsers = users.filter((u) => u.mailAddress.endsWith('@d-zero.co.jp'));
 
@@ -94,9 +114,18 @@ if (cli.assign) {
 			process.stdout.write(message + '\n');
 		},
 	});
-} else if (cli.delete) {
+}
+
+/**
+ * プロンプトで指定された基準日をもとに、添付ファイルを保存してから削除する。
+ */
+async function runDelete() {
+	const backlog = createBacklogClient();
+	const verbose = !!cli.verbose;
+
 	process.stdout.write(
-		'この日以前（この日を含む）に最終更新された課題の添付ファイルが削除対象になります。\n',
+		'この日以前（この日を含む）に最終更新された課題の添付ファイルが削除対象になります。\n' +
+			'参加しているすべてのプロジェクト（アーカイブ済みを含む）を検索します。\n',
 	);
 
 	const { updatedUntil } = await Enquirer.prompt<{ updatedUntil: string }>({
@@ -104,7 +133,16 @@ if (cli.assign) {
 		message: '基準日（例: 2024-01-01）',
 		type: 'input',
 		required: true,
+		validate: (value) =>
+			isValidDate(value) || 'YYYY-MM-DD 形式の実在する日付を入力してください',
 	});
+
+	if (cli['dry-run']) {
+		const plan = await planAttachmentDeletion(backlog, { updatedUntil, verbose });
+		process.stdout.write(`${formatDeletionPlan(plan)}\n`);
+		process.stdout.write('--dry-run のため、何も削除していません。\n');
+		return;
+	}
 
 	const { outDir } = await Enquirer.prompt<{ outDir: string }>({
 		name: 'outDir',
@@ -113,9 +151,39 @@ if (cli.assign) {
 		required: true,
 	});
 
-	await deleteAttachments(backlog, {
+	const result = await deleteAttachments(backlog, {
 		updatedUntil,
 		outDir,
-		verbose: !!cli.verbose,
+		verbose,
+		async confirm(plan) {
+			process.stdout.write(`${formatDeletionPlan(plan)}\n`);
+			const { ok } = await Enquirer.prompt<{ ok: boolean }>({
+				name: 'ok',
+				message: `${outDir} に保存してから、Backlog から削除します。元に戻せません。実行しますか？`,
+				type: 'confirm',
+				initial: false,
+			});
+			return ok;
+		},
 	});
+
+	if (result.canceled) {
+		process.stdout.write('中止しました。何も削除していません。\n');
+		return;
+	}
+
+	if (result.deletedCount === 0 && result.failures.length === 0) {
+		process.stderr.write('対象の添付ファイルはありません\n');
+		return;
+	}
+
+	process.stdout.write(`${result.deletedCount} 件を削除しました。\n`);
+
+	if (result.failures.length > 0) {
+		process.stderr.write(`${result.failures.length} 件は失敗しました。\n`);
+		for (const { issueKey, fileName, reason } of result.failures) {
+			process.stderr.write(`  ${issueKey} ${fileName}: ${reason}\n`);
+		}
+		process.exitCode = 1;
+	}
 }
