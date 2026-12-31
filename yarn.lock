@@ -2765,9 +2765,9 @@ __metadata:
   linkType: hard
 
 "@textlint/ast-node-types@npm:^16.1.2":
-  version: 16.2.2
-  resolution: "@textlint/ast-node-types@npm:16.2.2"
-  checksum: 10c0/55bef18cb1efb0d9fc9a28d93ab85affb55ad7b02fa87ea786ab02e74365ad3cb13d39b762b561b5e7d0ba64d20186587e86c5ffafb0ed3bdec132311722afa9
+  version: 16.2.4
+  resolution: "@textlint/ast-node-types@npm:16.2.4"
+  checksum: 10c0/c0b174f4a89063b0110ab23c973f065243eaa3863b5d4166f18c7e25b5f9fc4b1c584df562272ccb756bd47a42e01f0131225e6a8e8127c9a8d1af54ccd652fe
   languageName: node
   linkType: hard
 
@@ -2871,9 +2871,9 @@ __metadata:
   linkType: hard
 
 "@textlint/module-interop@npm:^16.1.2":
-  version: 16.2.2
-  resolution: "@textlint/module-interop@npm:16.2.2"
-  checksum: 10c0/60515a9f3be8830358559ffac97926c88abf4d361e72c8938194d95a287912ba994a44550aea502adb45c76a63b036cbb5779f9dc12b5acf88420fca4b941cb8
+  version: 16.2.4
+  resolution: "@textlint/module-interop@npm:16.2.4"
+  checksum: 10c0/31f9813aed86f7d6e9a4fd467e196f2db0124c39bd154710f055112350c738fb78b491bda3005585d8baa7c3cdea988789e4c9e5f36844278ab84fa785a96de1
   languageName: node
   linkType: hard
 
@@ -9355,9 +9355,9 @@ __metadata:
   linkType: hard
 
 "shell-quote@npm:^1.12.0":
-  version: 1.12.0
-  resolution: "shell-quote@npm:1.12.0"
-  checksum: 10c0/1605a4ed6a758bf13de7cb8197a4184d8015f7a4dbdcd6cd4a717d5b30b3ae7666300cc4ae7f3155cf80ace9739e9e82061ee5aa1a648f53f5fab31a220816d0
+  version: 1.12.1
+  resolution: "shell-quote@npm:1.12.1"
+  checksum: 10c0/197cdc0b5fcfe94e36bb59cc73501e38b1af692e8fa42f7e167e2aae872ad5b28de5b8aad81ab58a4a470f379d19f9782d61ce5d22c91306b34567472d1b56b5
   languageName: node
   linkType: hard
 
@@ -9870,9 +9870,9 @@ __metadata:
   linkType: hard
 
 "tar@npm:^8.0.2":
-  version: 8.2.2
-  resolution: "tar@npm:8.2.2"
-  checksum: 10c0/9a1e16ef4807cdb84dba9629dd55a23fa96fb1031cc2f6a51df464b58fe70a330c5d7cf9dd52fdd64948a2c996ca1dd7f4373247906637462b1e70f6572a29ba
+  version: 8.2.3
+  resolution: "tar@npm:8.2.3"
+  checksum: 10c0/a77d440c82e2bca987b5213d13d93cf631f8b907fc96acdc304d8ff0edb195ab37f042c891bd45f7fe9ce82c692c8ee04f2c7bdb9f370d47e70fbe827a3cc2aa
   languageName: node
   linkType: hard
 
