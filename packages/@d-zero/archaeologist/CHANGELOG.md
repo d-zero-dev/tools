@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.28](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Farchaeologist%404.0.27...%40d-zero%2Farchaeologist%404.0.28) (2027-01-01)
+
+### Bug Fixes
+
+* **deps:** update dependency diff to v10 ([908d50b](https://github.com/d-zero-dev/tools/commit/908d50b0d14cd48b7057aae63b86fde5c8f1bd2c))
+* **deps:** update dependency jimp to v2.4.0 ([5c14d39](https://github.com/d-zero-dev/tools/commit/5c14d39910db583792122f4fd9c2d455139da8b2))
+* **deps:** update dependency parse-diff to v0.15.0 ([3d55f32](https://github.com/d-zero-dev/tools/commit/3d55f325ed7fe42d545c724616843f4e2b9f0cac))
+
+
 ## [4.0.27](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Farchaeologist%404.0.26...%40d-zero%2Farchaeologist%404.0.27) (2026-12-24)
 
 ### Bug Fixes

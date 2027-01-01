@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.4.61](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fa11y-check-scenarios%400.4.60...%40d-zero%2Fa11y-check-scenarios%400.4.61) (2027-01-01)
+
+**Note:** Version bump only for package @d-zero/a11y-check-scenarios
+
+
+
+
+
 ## [0.4.60](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fa11y-check-scenarios%400.4.59...%40d-zero%2Fa11y-check-scenarios%400.4.60) (2026-12-24)
 
 ### Bug Fixes

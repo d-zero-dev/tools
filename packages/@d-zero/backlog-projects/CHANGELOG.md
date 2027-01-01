@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.7.0](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fbacklog-projects%400.6.26...%40d-zero%2Fbacklog-projects%400.7.0) (2027-01-01)
+
+### Features
+
+* **backlog-projects:** confirm the targets before deleting attachments ([1896609](https://github.com/d-zero-dev/tools/commit/189660932c5516b4c46cde0ecbc52f7ccb4208cd))
+* **backlog-projects:** read the API key from the dzenv credstore ([4b02c36](https://github.com/d-zero-dev/tools/commit/4b02c36371a86d522a398bb4aca299491bb1d9d8))
+
+
 ## [0.6.26](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fbacklog-projects%400.6.25...%40d-zero%2Fbacklog-projects%400.6.26) (2026-12-24)
 
 ### Bug Fixes

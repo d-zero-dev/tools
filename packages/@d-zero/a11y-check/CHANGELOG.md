@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.11.13](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fa11y-check%400.11.12...%40d-zero%2Fa11y-check%400.11.13) (2027-01-01)
+
+**Note:** Version bump only for package @d-zero/a11y-check
+
+
+
+
+
 ## [0.11.12](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fa11y-check%400.11.11...%40d-zero%2Fa11y-check%400.11.12) (2026-12-24)
 
 ### Bug Fixes

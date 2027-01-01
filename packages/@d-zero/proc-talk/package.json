@@ -1,6 +1,6 @@
 {
 	"name": "@d-zero/proc-talk",
-	"version": "0.4.34",
+	"version": "0.4.35",
 	"description": "Process communication library for Node.js child processes with type-safe IPC",
 	"author": "D-ZERO",
 	"license": "MIT",
@@ -26,7 +26,7 @@
 		"clean": "tsc --build --clean"
 	},
 	"dependencies": {
-		"@d-zero/shared": "0.23.3",
+		"@d-zero/shared": "0.23.4",
 		"debug": "4.4.3"
 	},
 	"repository": {

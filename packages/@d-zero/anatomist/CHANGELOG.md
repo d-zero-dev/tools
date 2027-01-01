@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.3.13](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fanatomist%400.3.12...%40d-zero%2Fanatomist%400.3.13) (2027-01-01)
+
+**Note:** Version bump only for package @d-zero/anatomist
+
+
+
+
+
 ## [0.3.12](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fanatomist%400.3.11...%40d-zero%2Fanatomist%400.3.12) (2026-12-24)
 
 ### Bug Fixes

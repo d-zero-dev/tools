@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.13.3](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fgoogle-sheets%400.13.2...%40d-zero%2Fgoogle-sheets%400.13.3) (2027-01-01)
+
+### Bug Fixes
+
+* **deps:** update google-apis ([290cd16](https://github.com/d-zero-dev/tools/commit/290cd1656345619d480effab79046b656bf70b05))
+
+
 ## [0.13.2](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fgoogle-sheets%400.13.1...%40d-zero%2Fgoogle-sheets%400.13.2) (2026-12-24)
 
 ### Bug Fixes
