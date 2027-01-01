@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.23.4](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fshared%400.23.3...%40d-zero%2Fshared%400.23.4) (2027-01-01)
+
+**Note:** Version bump only for package @d-zero/shared
+
+
+
+
+
 ## [0.23.3](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fshared%400.23.2...%40d-zero%2Fshared%400.23.3) (2026-12-24)
 
 ### Bug Fixes

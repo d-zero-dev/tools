@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.7.9](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fgoogle-auth%400.7.8...%40d-zero%2Fgoogle-auth%400.7.9) (2027-01-01)
+
+### Bug Fixes
+
+* **deps:** update google-apis ([290cd16](https://github.com/d-zero-dev/tools/commit/290cd1656345619d480effab79046b656bf70b05))
+
+
 ## [0.7.8](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fgoogle-auth%400.7.7...%40d-zero%2Fgoogle-auth%400.7.8) (2026-12-24)
 
 ### Bug Fixes

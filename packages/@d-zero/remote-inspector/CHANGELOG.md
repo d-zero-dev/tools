@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.6.21](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fremote-inspector%400.6.20...%40d-zero%2Fremote-inspector%400.6.21) (2027-01-01)
+
+### Bug Fixes
+
+* **deps:** update dependency diff to v10 ([908d50b](https://github.com/d-zero-dev/tools/commit/908d50b0d14cd48b7057aae63b86fde5c8f1bd2c))
+
+
 ## [0.6.20](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fremote-inspector%400.6.19...%40d-zero%2Fremote-inspector%400.6.20) (2026-12-24)
 
 ### Bug Fixes

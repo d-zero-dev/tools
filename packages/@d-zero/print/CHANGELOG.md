@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.28](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fprint%403.0.27...%40d-zero%2Fprint%403.0.28) (2027-01-01)
+
+**Note:** Version bump only for package @d-zero/print
+
+
+
+
+
 ## [3.0.27](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fprint%403.0.26...%40d-zero%2Fprint%403.0.27) (2026-12-24)
 
 ### Bug Fixes

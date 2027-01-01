@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.14.4](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fdealer%401.14.3...%40d-zero%2Fdealer%401.14.4) (2027-01-01)
+
+**Note:** Version bump only for package @d-zero/dealer
+
+
+
+
+
 ## [1.14.3](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fdealer%401.14.2...%40d-zero%2Fdealer%401.14.3) (2026-12-24)
 
 **Note:** Version bump only for package @d-zero/dealer

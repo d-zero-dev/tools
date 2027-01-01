@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.4.18](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fpuppeteer-screenshot%403.4.17...%40d-zero%2Fpuppeteer-screenshot%403.4.18) (2027-01-01)
+
+**Note:** Version bump only for package @d-zero/puppeteer-screenshot
+
+
+
+
+
 ## [3.4.17](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fpuppeteer-screenshot%403.4.16...%40d-zero%2Fpuppeteer-screenshot%403.4.17) (2026-12-24)
 
 ### Bug Fixes

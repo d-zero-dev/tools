@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.2.18](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Ffilematch%401.2.17...%40d-zero%2Ffilematch%401.2.18) (2027-01-01)
+
+**Note:** Version bump only for package @d-zero/filematch
+
+
+
+
+
 ## [1.2.17](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Ffilematch%401.2.16...%40d-zero%2Ffilematch%401.2.17) (2026-12-24)
 
 ### Bug Fixes

@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.7.25](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fa11y-check-core%400.7.24...%40d-zero%2Fa11y-check-core%400.7.25) (2027-01-01)
+
+**Note:** Version bump only for package @d-zero/a11y-check-core
+
+
+
+
+
 ## [0.7.24](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fa11y-check-core%400.7.23...%40d-zero%2Fa11y-check-core%400.7.24) (2026-12-24)
 
 ### Bug Fixes

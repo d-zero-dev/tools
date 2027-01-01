@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.15](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fhtml-distiller%402.0.14...%40d-zero%2Fhtml-distiller%402.0.15) (2027-01-01)
+
+**Note:** Version bump only for package @d-zero/html-distiller
+
+
+
+
+
 ## [2.0.14](https://github.com/d-zero-dev/tools/compare/%40d-zero%2Fhtml-distiller%402.0.13...%40d-zero%2Fhtml-distiller%402.0.14) (2026-12-24)
 
 ### Bug Fixes

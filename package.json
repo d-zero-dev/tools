@@ -23,7 +23,7 @@
 		"packages/@d-zero/*"
 	],
 	"resolutions": {
-		"google-auth-library": "10.9.1",
+		"google-auth-library": "11.4.1",
 		"nx/undici": "8.14.1"
 	},
 	"config": {
@@ -35,16 +35,16 @@
 		}
 	},
 	"devDependencies": {
-		"@d-zero/commitlint-config": "6.0.0-alpha.4",
-		"@d-zero/lint-staged-config": "6.0.0-alpha.4",
+		"@d-zero/commitlint-config": "6.0.0-alpha.6",
+		"@d-zero/lint-staged-config": "6.0.0-alpha.6",
 		"@d-zero/oxlint-config": "6.0.0-alpha.3",
-		"@d-zero/release-automation": "0.2.0",
-		"@d-zero/textlint-config": "6.0.0-alpha.4",
+		"@d-zero/release-automation": "0.2.3",
+		"@d-zero/textlint-config": "6.0.0-alpha.6",
 		"@d-zero/tsconfig": "2.0.1",
 		"husky": "9.1.7",
 		"lerna": "10.1.3",
 		"npm-run-all2": "9.1.0",
-		"oxfmt": "0.83.0",
+		"oxfmt": "0.84.0",
 		"oxlint": "1.77.0",
 		"oxlint-tsgolint": "7.0.2005",
 		"typescript": "7.1.2",

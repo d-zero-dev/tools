@@ -1,6 +1,6 @@
 {
 	"name": "@d-zero/puppeteer-page-scan",
-	"version": "4.7.4",
+	"version": "4.7.5",
 	"description": "Scanning page function for puppeteer",
 	"author": "D-ZERO",
 	"license": "MIT",
@@ -27,8 +27,8 @@
 	},
 	"dependencies": {
 		"@d-zero/puppeteer-general-actions": "1.2.8",
-		"@d-zero/puppeteer-scroll": "4.0.16",
-		"@d-zero/shared": "0.23.3"
+		"@d-zero/puppeteer-scroll": "4.0.17",
+		"@d-zero/shared": "0.23.4"
 	},
 	"devDependencies": {
 		"puppeteer": "26.3.0"
